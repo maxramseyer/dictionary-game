@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dictionary Game</title>
+<style>
+  :root {
+    --paper: #f6f1e7; --card: #fffdf8; --ink: #1d1a16; --soft: #6b6257;
+    --line: #ddd3c2; --accent: #8a2b1d; --ok: #2f6b3f;
+    --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --paper: #17140f; --card: #211d17; --ink: #f1eadc; --soft: #a99e8d;
+            --line: #3a3329; --accent: #e08a76; --ok: #7cc490; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
+         font-size: 17px; line-height: 1.45; -webkit-text-size-adjust: 100%; }
+  main { max-width: 620px; margin: 0 auto; padding: 20px 16px 80px; }
+  header { display: flex; align-items: baseline; justify-content: space-between;
+           border-bottom: 3px double var(--ink); padding-bottom: 8px; margin-bottom: 20px; }
+  header h1 { font-family: var(--serif); font-size: 22px; margin: 0; letter-spacing: .01em; }
+  header span { color: var(--soft); font-size: 14px; }
+  h2 { font-family: var(--serif); font-size: 20px; margin: 0 0 10px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 10px;
+          padding: 16px; margin-bottom: 16px; }
+  .word { font-family: var(--serif); font-size: 40px; font-weight: 700; line-height: 1.1;
+          margin: 0 0 4px; overflow-wrap: anywhere; }
+  .pos { font-family: var(--serif); font-style: italic; color: var(--soft); margin: 0 0 12px; }
+  label { display: block; font-size: 14px; color: var(--soft); margin: 12px 0 4px; }
+  input, textarea { width: 100%; font: inherit; color: var(--ink); background: var(--paper);
+          border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; }
+  textarea { min-height: 120px; resize: vertical; font-family: var(--serif); }
+  input:focus, textarea:focus, button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  button, a.btn { font: inherit; font-weight: 600; border-radius: 8px; padding: 11px 16px; cursor: pointer;
+          border: 1px solid var(--ink); background: var(--ink); color: var(--paper);
+          text-decoration: none; display: inline-block; text-align: center; }
+  button.ghost, a.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+  button.small, a.btn.small { padding: 7px 12px; font-size: 15px; }
+  button:disabled { opacity: .45; cursor: default; }
+  .row { display: flex; gap: 8px; align-items: center; }
+  .grow { flex: 1; min-width: 0; }
+  .actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .wide { width: 100%; }
+  ul.players { list-style: none; margin: 0; padding: 0; }
+  ul.players li { display: flex; gap: 8px; align-items: center; padding: 10px 0; border-top: 1px solid var(--line); }
+  ul.players li:first-child { border-top: 0; }
+  .pname { font-weight: 600; overflow-wrap: anywhere; }
+  .meta { color: var(--soft); font-size: 14px; }
+  .in { color: var(--ok); font-weight: 600; }
+  .msg { color: var(--accent); font-size: 15px; min-height: 1.4em; margin: 8px 0 0; }
+  .reading { font-family: var(--serif); font-size: 26px; line-height: 1.35; min-height: 150px;
+             margin: 8px 0 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .count { font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--soft); }
+  ol.reveal { margin: 0; padding-left: 22px; }
+  ol.reveal li { padding: 8px 0; border-top: 1px solid var(--line); font-family: var(--serif); overflow-wrap: anywhere; }
+  ol.reveal li:first-child { border-top: 0; }
+  ol.reveal .who { display: block; font-family: var(--sans); font-size: 14px; color: var(--soft); }
+  ol.reveal li.real .who { color: var(--ok); font-weight: 700; }
+  .author { font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 8px; margin: 12px 0 0; }
+  .author.real { color: var(--ok); font-weight: 700; }
+</style>
+</head>
+<body>
+<main>
+  <header><h1>Dictionary Game</h1><span id="role"></span></header>
+  <div id="app"><p class="meta">Loading…</p></div>
+</main>
+<script>
+(() => {
+  const app = document.getElementById("app");
+  const roleEl = document.getElementById("role");
+
+  // tiny DOM helper: all text goes through textContent
+  function h(tag, attrs, ...kids) {
+    const el = document.createElement(tag);
+    for (const [k, v] of Object.entries(attrs || {})) {
+      if (v == null || v === false) continue;
+      if (k === "class") el.className = v;
+      else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+      else if (k === "value") el.value = v;
+      else el.setAttribute(k, v === true ? "" : v);
+    }
+    for (const kid of kids.flat()) {
+      if (kid == null || kid === false) continue;
+      el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
+    }
+    return el;
+  }
+  const show = (...nodes) => { app.replaceChildren(...nodes); };
+
+  async function api(action, { query, body } = {}) {
+    const qs = query ? "?" + new URLSearchParams(query) : "";
+    const res = await fetch("/api/" + action + qs, body ? {
+      method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body),
+    } : undefined);
+    let data = {};
+    try { data = await res.json(); } catch {}
+    if (!res.ok) throw new Error(data.error || "Something went wrong. Try again.");
+    return data;
+  }
+
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch {} },
+  };
+
+  const parts = location.hash.slice(1).split(".");
+  if (parts[0] === "p" && parts.length === 3) player(parts[1], parts[2]);
+  else if (parts[0] === "j" && parts.length === 2) join(parts[1]);
+  else if (parts[0] === "h" && parts.length === 3) host(parts[1], parts[2]);
+  else home();
+  window.addEventListener("hashchange", () => location.reload());
+
+  // ------------------------------------------------------------ home
+  function home() {
+    roleEl.textContent = "";
+    const last = store.get("dg-host");
+    const msg = h("p", { class: "msg" });
+    const btn = h("button", { class: "wide", onclick: async () => {
+      btn.disabled = true;
+      try {
+        const { g, k } = await api("create", { body: {} });
+        store.set("dg-host", `h.${g}.${k}`);
+        location.hash = `h.${g}.${k}`;
+      } catch (e) { msg.textContent = e.message; btn.disabled = false; }
+    } }, "Host a new game");
+    show(
+      h("div", { class: "card" },
+        h("h2", {}, "Run the game from your phone"),
+        h("p", { class: "meta" }, "Save the real definition, text everyone the sign-in link, send them the word, then read their fakes out shuffled with the real one."),
+        btn,
+        last ? h("div", { class: "actions" }, h("a", { class: "btn ghost wide", href: "#" + last }, "Resume my last game")) : null,
+        msg),
+      h("p", { class: "meta" }, "Playing? Open the link the game master texted you."));
+  }
+
+  // ------------------------------------------------------------ player sign-in
+  function join(g) {
+    roleEl.textContent = "Player";
+    const saved = store.get("dg-p-" + g);
+    if (saved) { location.replace(`#p.${g}.${saved}`); location.reload(); return; }
+    const msg = h("p", { class: "msg" });
+    const name = h("input", { id: "nm", placeholder: "Your name", maxlength: "40", autocomplete: "given-name" });
+    const go = async () => {
+      if (!name.value.trim()) { msg.textContent = "Enter your name."; return; }
+      btn.disabled = true;
+      try {
+        const { t } = await api("join", { body: { g, name: name.value } });
+        store.set("dg-p-" + g, t);
+        location.hash = `p.${g}.${t}`;
+      } catch (e) { msg.textContent = e.message; btn.disabled = false; }
+    };
+    const btn = h("button", { class: "wide", onclick: go }, "Sign in");
+    name.addEventListener("keydown", (e) => { if (e.key === "Enter") go(); });
+    show(h("div", { class: "card" },
+      h("h2", {}, "Sign in to play"),
+      h("p", { class: "meta" }, "The game master sees your name next to your definition."),
+      h("label", { for: "nm" }, "Name"), name,
+      h("div", { class: "actions" }, btn), msg));
+  }
+
+  // ------------------------------------------------------------ player
+  function player(g, t) {
+    roleEl.textContent = "Player";
+    let state = null, draft = "", editing = false;
+
+    async function load(silent) {
+      try {
+        const next = await api("play", { query: { g, t } });
+        const changed = !state || next.round !== state.round || next.closed !== state.closed;
+        if (state && next.round !== state.round) { draft = ""; editing = false; }
+        state = next;
+        if (changed || !silent) render();
+      } catch (e) {
+        if (silent && state) return;
+        try { localStorage.removeItem("dg-p-" + g); } catch {}
+        show(h("div", { class: "card" }, h("h2", {}, "You're not signed in"),
+          h("p", { class: "meta" }, "This link no longer works on this phone."),
+          h("div", { class: "actions" }, h("a", { class: "btn", href: `#j.${g}` }, "Sign in again"))));
+      }
+    }
+
+    function render() {
+      const s = state;
+      if (!s.word) {
+        return show(h("div", { class: "card" },
+          h("h2", {}, `Hi ${s.name}`),
+          h("p", { class: "meta" }, "You're signed in. Keep this page open. The word appears here when the game master sends it.")));
+      }
+      const head = [h("p", { class: "count" }, `Round ${s.round} · ${s.name}`), h("p", { class: "word" }, s.word)];
+      if (s.closed) {
+        return show(h("div", { class: "card" }, head,
+          h("p", { class: "pos" }, "Round closed"),
+          h("p", {}, s.mine ? "Your definition is in the mix. Listen for it." : "The round closed before you submitted."),
+          s.mine ? h("p", { class: "meta" }, `You wrote: ${s.mine}`) : null));
+      }
+      if (s.mine && !editing) {
+        return show(h("div", { class: "card" }, head,
+          h("p", { class: "pos in" }, "Submitted"),
+          h("p", { class: "reading", style: "font-size:20px;min-height:0" }, s.mine),
+          h("div", { class: "actions" }, h("button", { class: "ghost", onclick: () => { editing = true; draft = s.mine; render(); } }, "Change it")),
+          h("p", { class: "meta" }, "You can change it until the game master closes the round.")));
+      }
+      const msg = h("p", { class: "msg" });
+      const ta = h("textarea", { id: "def", maxlength: "500", placeholder: "Make it sound like the real thing…",
+        oninput: (e) => { draft = e.target.value; } });
+      ta.value = draft;
+      const btn = h("button", { class: "wide", onclick: async () => {
+        const text = ta.value.trim();
+        if (!text) { msg.textContent = "Write a definition first."; return; }
+        btn.disabled = true;
+        try {
+          await api("submit", { body: { g, t, text, round: s.round } });
+          state.mine = text; editing = false; render();
+        } catch (e) { msg.textContent = e.message; btn.disabled = false; load(true); }
+      } }, "Submit definition");
+      show(h("div", { class: "card" }, head,
+        h("p", { class: "pos" }, "Write a convincing fake definition"),
+        h("label", { for: "def" }, `Your definition, signed ${s.name}`), ta,
+        h("div", { class: "actions" }, btn), msg));
+    }
+
+    load(false);
+    setInterval(() => { if (!document.hidden) load(true); }, 4000);
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) load(true); });
+  }
+
+  // ------------------------------------------------------------ game master
+  function host(g, k) {
+    roleEl.textContent = "Game master";
+    store.set("dg-host", `h.${g}.${k}`);
+    let state = null, sig = "", idx = 0, revealed = false, newRound = false;
+    const form = { word: "", definition: "" };
+    const invite = `${location.origin}/#j.${g}`;
+
+    async function load(force) {
+      try {
+        const next = await api("state", { query: { g, k } });
+        const nextSig = JSON.stringify(next);
+        if (state && next.round !== state.round) { idx = 0; revealed = false; }
+        const changed = nextSig !== sig;
+        state = next; sig = nextSig;
+        if (changed || force) render();
+      } catch (e) {
+        if (!state) show(h("div", { class: "card" }, h("h2", {}, "Game not found"), h("p", { class: "meta" }, e.message),
+          h("div", { class: "actions" }, h("a", { class: "btn", href: "#" }, "Start over"))));
+      }
+    }
+    async function act(action, body, btn, msg) {
+      if (btn) btn.disabled = true;
+      try { await api(action, { body: { g, k, ...body } }); await load(true); return true; }
+      catch (e) { if (msg) msg.textContent = e.message; if (btn) btn.disabled = false; return false; }
+    }
+
+    // mode: "lobby" (before the word goes out) or "collecting"
+    function playersCard(mode) {
+      const s = state;
+      const msg = h("p", { class: "msg" });
+      const done = s.players.filter((p) => s.subs[p.id]).length;
+      const copy = h("button", { class: "ghost small", onclick: async () => {
+        try { await navigator.clipboard.writeText(invite); copy.textContent = "Copied"; } catch { msg.textContent = invite; }
+      } }, "Copy link");
+      const body = `Dictionary game! Sign in with your name here and I'll send the word: ${invite}`;
+      return h("div", { class: "card" },
+        h("h2", {}, mode === "collecting" ? `Submissions: ${done} of ${s.players.length}` : `Signed in: ${s.players.length}`),
+        s.players.length ? h("ul", { class: "players" }, s.players.map((p) =>
+          h("li", {},
+            h("div", { class: "grow" },
+              h("div", { class: "pname" }, p.name),
+              mode === "collecting" ? h("div", { class: "meta" + (s.subs[p.id] ? " in" : "") }, s.subs[p.id] ? "Submitted" : "Writing…") : null),
+            h("button", { class: "ghost small", "aria-label": `Remove ${p.name}`, onclick: (e) => act("remove", { id: p.id }, e.target, msg) }, "✕"))))
+          : h("p", { class: "meta" }, "Nobody yet. Text the sign-in link to your players; names show up here as they sign in."),
+        h("div", { class: "actions" },
+          h("a", { class: "btn small", href: `sms:?&body=${encodeURIComponent(body)}` }, "Text sign-in link"),
+          copy),
+        msg);
+    }
+
+    function roundForm() {
+      const msg = h("p", { class: "msg" });
+      const d = h("textarea", { id: "d", maxlength: "500", placeholder: "Only you see this until the read-out", oninput: (e) => form.definition = e.target.value });
+      d.value = form.definition;
+      const w = h("input", { id: "w", placeholder: "e.g. zax", autocomplete: "off", autocapitalize: "none", value: form.word, oninput: (e) => form.word = e.target.value });
+      const go = h("button", { class: "wide", onclick: async () => {
+        if (!form.word.trim() || !form.definition.trim()) { msg.textContent = "Enter the real definition and the word."; return; }
+        const body = { word: form.word, definition: form.definition };
+        if (await act("round", body, go, msg)) { form.word = ""; form.definition = ""; newRound = false; render(); }
+      } }, "Save");
+      return h("div", { class: "card" },
+        h("h2", {}, `Round ${state.round + 1}: real definition first`),
+        h("label", { for: "d" }, "Real definition"), d,
+        h("label", { for: "w" }, "Word"), w,
+        h("p", { class: "meta" }, "Saving doesn't show players anything. You send the word in the next step."),
+        h("div", { class: "actions" }, go,
+          newRound ? h("button", { class: "ghost wide", onclick: () => { newRound = false; render(); } }, "Back") : null),
+        msg);
+    }
+
+    function render() {
+      const s = state;
+      if (!s.round || newRound) return show(roundForm(), playersCard("lobby"));
+
+      const cur = s.current;
+      const head = [h("p", { class: "count" }, `Round ${s.round}`), h("p", { class: "word" }, cur.word)];
+      const msg = h("p", { class: "msg" });
+
+      if (!cur.released) {
+        const n = s.players.length;
+        return show(
+          h("div", { class: "card" }, head,
+            h("p", { class: "pos" }, "Real definition saved. Players can't see the word yet."),
+            h("button", { class: "wide", disabled: n === 0, onclick: (e) => act("release", {}, e.target, msg) },
+              n === 0 ? "Waiting for players to sign in" : `Send word to ${n} player${n === 1 ? "" : "s"}`),
+            msg),
+          playersCard("lobby"));
+      }
+
+      if (!cur.order) {
+        const n = Object.keys(s.subs).length;
+        return show(
+          h("div", { class: "card" }, head,
+            h("p", { class: "pos" }, "Word sent. Collecting definitions."),
+            h("button", { class: "wide", disabled: n === 0, onclick: (e) => act("shuffle", {}, e.target, msg) },
+              n === 0 ? "Waiting for submissions" : `Close round and shuffle ${n + 1} definitions`),
+            msg),
+          playersCard("collecting"));
+      }
+
+      const order = cur.order.filter((id) => id === "real" || s.subs[id] != null);
+      const textOf = (id) => id === "real" ? cur.definition : s.subs[id];
+      const nameOf = (id) => id === "real" ? "The real definition" : (s.players.find((p) => p.id === id)?.name || "Removed player");
+
+      if (revealed) {
+        return show(
+          h("div", { class: "card" }, head,
+            h("p", { class: "pos" }, "Who wrote what"),
+            h("ol", { class: "reveal" }, order.map((id) =>
+              h("li", { class: id === "real" ? "real" : "" }, textOf(id), h("span", { class: "who" }, nameOf(id))))),
+            h("div", { class: "actions" },
+              h("button", { onclick: () => { newRound = true; render(); } }, "Next word"),
+              h("button", { class: "ghost", onclick: () => { revealed = false; render(); } }, "Back to reading")),
+            msg));
+      }
+
+      idx = Math.min(idx, order.length - 1);
+      const id = order[idx];
+      const last = idx === order.length - 1;
+      show(
+        h("div", { class: "card" }, head,
+          h("p", { class: "count" }, `Definition ${idx + 1} of ${order.length}`),
+          h("p", { class: "reading" }, textOf(id)),
+          h("p", { class: "author" + (id === "real" ? " real" : "") }, id === "real" ? "The real definition" : `Written by ${nameOf(id)}`),
+          h("div", { class: "actions" },
+            h("button", { class: "ghost", disabled: idx === 0, onclick: () => { idx--; render(); } }, "Previous"),
+            last
+              ? h("button", { class: "grow", onclick: () => { revealed = true; render(); } }, "Show full list")
+              : h("button", { class: "grow", onclick: () => { idx++; render(); } }, "Next")),
+          msg),
+        h("div", { class: "card" },
+          h("p", { class: "meta" }, "Only you see the names. Read each definition aloud, take votes, then show the full list."),
+          h("div", { class: "actions" },
+            h("button", { class: "ghost small", onclick: (e) => { idx = 0; act("shuffle", {}, e.target, msg); } }, "Reshuffle"),
+            h("button", { class: "ghost small", onclick: (e) => act("shuffle", { reopen: true }, e.target, msg) }, "Reopen submissions"))));
+    }
+
+    load(true);
+    setInterval(() => {
+      const typing = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+      if (!document.hidden && !typing) load(false);
+    }, 3000);
+  }
+})();
+</script>
+</body>
+</html>
