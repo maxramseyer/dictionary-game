@@ -3,7 +3,13 @@ import type { Config, Context } from "@netlify/functions";
 import { randomBytes, randomInt } from "node:crypto";
 
 type Player = { id: string; name: string; secret: string; at: number };
-type Meta = { hostKey: string; round: number; created: number };
+type Settings = { rounds: number; correct: number; fooled: number };
+type Meta = { hostKey: string; round: number; created: number; settings?: Settings; ended?: boolean };
+const DEFAULTS: Settings = { rounds: 5, correct: 4, fooled: 1 };
+const int = (v: unknown, min: number, max: number, dflt: number) => {
+  const n = Math.round(Number(v));
+  return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : dflt;
+};
 type Round = { word: string; definition: string; released: boolean; order: string[] | null; votes?: Record<string, string> };
 
 const db = () => getStore({ name: "dictionary-game", consistency: "strong" });
@@ -75,9 +81,23 @@ export default async (req: Request, context: Context) => {
   // ---------- game master ----------
   if (action === "create" && req.method === "POST") {
     const g = rid(6);
-    const meta: Meta = { hostKey: rid(12), round: 0, created: Date.now() };
+    const settings: Settings = {
+      rounds: int(body.rounds, 1, 50, DEFAULTS.rounds),
+      correct: int(body.correct, 0, 100, DEFAULTS.correct),
+      fooled: int(body.fooled, 0, 100, DEFAULTS.fooled),
+    };
+    const meta: Meta = { hostKey: rid(12), round: 0, created: Date.now(), settings };
     await s.setJSON(metaKey(g), meta);
     return json({ g, k: meta.hostKey });
+  }
+
+  // Conclude the game at any point (or resume it).
+  if (action === "end" && req.method === "POST") {
+    const meta = await hostMeta(body.g, body.k);
+    if (!meta) return fail("Game not found", 404);
+    meta.ended = !body.resume;
+    await s.setJSON(metaKey(body.g), meta);
+    return json({ ok: true });
   }
 
   if (action === "remove" && req.method === "POST") {
@@ -95,7 +115,10 @@ export default async (req: Request, context: Context) => {
     const word = clean(body.word, 60);
     const definition = clean(body.definition, 500);
     if (!word || !definition) return fail("Real definition and word are both required");
-    meta.round += 1;
+    // Picking a different word before sending it replaces the unsent round rather than using one up.
+    const prev = meta.round ? ((await s.get(roundKey(body.g, meta.round), { type: "json" })) as Round | null) : null;
+    if (!prev || prev.released) meta.round += 1;
+    meta.ended = false;
     const round: Round = { word, definition, released: false, order: null };
     await s.setJSON(roundKey(body.g, meta.round), round);
     await s.setJSON(metaKey(body.g), meta);
@@ -151,7 +174,17 @@ export default async (req: Request, context: Context) => {
       round = (await s.get(roundKey(g!, meta.round), { type: "json" })) as Round | null;
       subs = await loadSubs(g!, meta.round);
     }
-    return json({ players: await loadPlayers(g!), round: meta.round, current: round, subs });
+    // Guesses from earlier rounds, for the running score.
+    const past = await Promise.all(
+      Array.from({ length: Math.max(0, meta.round - 1) }, async (_, i) => {
+        const r = (await s.get(roundKey(g!, i + 1), { type: "json" })) as Round | null;
+        return r?.votes ?? {};
+      }),
+    );
+    return json({
+      players: await loadPlayers(g!), round: meta.round, current: round, subs, past,
+      settings: meta.settings ?? DEFAULTS, ended: !!meta.ended,
+    });
   }
 
   // ---------- players ----------
@@ -183,6 +216,7 @@ export default async (req: Request, context: Context) => {
     if (action === "play" && req.method === "GET") {
       const mine = live ? ((await s.get(myKey, { type: "json" })) as { text: string } | null) : null;
       return json({
+        ended: !!meta.ended,
         name: me.name,
         round: live ? meta.round : 0,
         word: live ? round!.word : null,

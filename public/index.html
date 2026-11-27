@@ -81,6 +81,15 @@
   .gcard .ptag { font-size: 20px; margin: 0; }
   button.big { padding: 16px; font-size: 19px; }
   .linkbtn + .linkbtn { margin-left: 10px; }
+  .linkbtn.end { display: block; margin: 0 auto; }
+  .setting { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .setting:first-of-type { border-top: 0; }
+  .setting label { margin: 0; font-size: 16px; color: var(--ink); }
+  .setting input { width: 84px; text-align: center; flex: none; }
+  .srow { display: flex; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--line); }
+  .srow:first-child { border-top: 0; }
+  .sname { flex: 1; font-size: 20px; font-weight: 800; overflow-wrap: anywhere; }
+  .stotal { font-family: var(--serif); font-size: 24px; font-weight: 700; min-width: 2ch; text-align: right; }
   .letters { display: flex; flex-wrap: wrap; gap: 2px; margin: 12px 0 4px; }
   .letters button { padding: 4px 0; width: 30px; font-size: 14px; background: transparent; color: var(--ink); border-color: transparent; }
   .index h3 { font-family: var(--serif); font-size: 18px; margin: 16px 0 4px; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
@@ -153,17 +162,26 @@
     roleEl.textContent = "";
     const last = store.get("dg-host");
     const msg = h("p", { class: "msg" });
+    const num = (id, label, value, min, max) => {
+      const input = h("input", { id, type: "number", inputmode: "numeric", min, max, value });
+      return { input, row: h("div", { class: "setting" }, h("label", { for: id }, label), input) };
+    };
+    const rounds = num("s-r", "Rounds", 5, 1, 50);
+    const correct = num("s-c", "Points for guessing the real definition", 4, 0, 100);
+    const fooled = num("s-f", "Points per player fooled", 1, 0, 100);
     const btn = h("button", { class: "wide", onclick: async () => {
       btn.disabled = true;
       try {
-        const { g, k } = await api("create", { body: {} });
+        const { g, k } = await api("create", { body: { rounds: rounds.input.value, correct: correct.input.value, fooled: fooled.input.value } });
         store.set("dg-host", `h.${g}.${k}`);
         location.hash = `h.${g}.${k}`;
       } catch (e) { msg.textContent = e.message; btn.disabled = false; }
-    } }, "Host a new game");
+    } }, "Start game");
     show(
       h("div", { class: "card" },
-        btn,
+        h("h2", {}, "New game"),
+        rounds.row, correct.row, fooled.row,
+        h("div", { class: "actions" }, btn),
         last ? h("div", { class: "actions" }, h("a", { class: "btn ghost wide", href: "#" + last }, "Resume my last game")) : null,
         msg),
       h("p", { class: "meta" }, "Playing? Open the link the game master sent you."));
@@ -201,7 +219,7 @@
     async function load(silent) {
       try {
         const next = await api("play", { query: { g, t } });
-        const changed = !state || next.round !== state.round || next.closed !== state.closed;
+        const changed = !state || next.round !== state.round || next.closed !== state.closed || next.ended !== state.ended;
         if (state && next.round !== state.round) { draft = ""; editing = false; }
         state = next;
         if (changed || !silent) render();
@@ -216,6 +234,7 @@
 
     function render() {
       const s = state;
+      if (s.ended) return show(h("div", { class: "card" }, h("h2", {}, "Game over")));
       if (!s.word) {
         return show(h("div", { class: "card" },
           h("h2", {}, `Hi ${s.name}`),
@@ -335,7 +354,7 @@
     }
     function drawLibrary() {
       const el = lib.el;
-      const title = h("h2", {}, `Round ${state.round + 1}`);
+      const title = h("h2", {}, `Round ${nextNo()} of ${state.settings.rounds}`);
       if (lib.error) return el.replaceChildren(title, h("p", { class: "msg" }, lib.error), ownWord());
       if (!lib.words) return el.replaceChildren(title, h("p", { class: "meta" }, "Loading the word library…"));
 
@@ -351,7 +370,7 @@
         h("button", { class: "chip" + (lib.cat === c ? " on" : ""), onclick: () => { lib.cat = c; drawLibrary(); } }, c)));
       const bodyEl = h("div", {});
       el.replaceChildren(...[title, search, catRow, tabs, bodyEl, msg, ownWord(),
-        newRound ? h("div", { class: "actions" }, h("button", { class: "ghost", onclick: () => { newRound = false; render(); } }, "Back")) : null].filter(Boolean));
+        newRound || (state.current && !state.current.released) ? h("div", { class: "actions" }, h("button", { class: "ghost", onclick: () => { newRound = false; render(); } }, "Back")) : null].filter(Boolean));
 
       function drawBody() {
         const items = filtered();
@@ -411,6 +430,31 @@
         h("div", { class: "actions" }, go, h("button", { class: "ghost", onclick: () => { form.open = false; drawLibrary(); } }, "Cancel")), msg);
     }
 
+    // ---------- scores
+    const nextNo = () => state.round + (state.current && !state.current.released ? 0 : 1);
+    const hueOf = (i) => `hsl(${Math.round((355 + i * 137.508) % 360)} ${[72, 58, 85][i % 3]}% calc(var(--nameL) + ${[0, -8, 9][i % 3]}%))`;
+    const colorOf = (pid) => { const i = state.players.findIndex((p) => p.id === pid); return i < 0 ? null : hueOf(i); };
+    function tally(v) {
+      const { correct, fooled } = state.settings, pts = {};
+      for (const [who, card] of Object.entries(v || {})) {
+        if (card === "real") pts[who] = (pts[who] || 0) + correct;
+        else if (card !== who) pts[card] = (pts[card] || 0) + fooled;
+      }
+      return pts;
+    }
+    function scoreboard(withRound) {
+      const now = state.current?.order ? tally(liveVotes()) : {};
+      const total = { ...now };
+      for (const v of state.past || []) for (const [id, n] of Object.entries(tally(v))) total[id] = (total[id] || 0) + n;
+      const rows = state.players.map((p) => ({ p, t: total[p.id] || 0, r: now[p.id] || 0 })).sort((a, b) => b.t - a.t);
+      return h("div", { class: "scores" }, rows.map(({ p, t, r }) =>
+        h("div", { class: "srow" },
+          h("span", { class: "sname", style: `color:${colorOf(p.id)}` }, p.name),
+          withRound ? h("span", { class: "meta" }, r ? `+${r}` : "") : null,
+          h("span", { class: "stotal" }, t))));
+    }
+    const endLink = () => h("button", { class: "linkbtn end", onclick: (e) => act("end", {}, e.target) }, "End game");
+
     // ---------- guesses
     function cards() {
       const s = state, cur = s.current;
@@ -440,17 +484,24 @@
 
     function render() {
       const s = state;
+      if (s.ended) {
+        return show(h("div", { class: "card" },
+          h("h2", {}, "Final scores"), scoreboard(false),
+          h("div", { class: "actions" },
+            h("a", { class: "btn", href: "#" }, "New game"),
+            h("button", { class: "ghost", onclick: (e) => act("end", { resume: true }, e.target) }, "Resume"))));
+      }
       if (!s.round || newRound) {
         const pc = playersCard("lobby");
-        if (app.firstChild === lib.el && app.children.length === 2) { app.lastChild.replaceWith(pc); return; }
-        show(lib.el, pc);
+        if (app.firstChild === lib.el && app.children.length === 3) { app.children[1].replaceWith(pc); return; }
+        show(lib.el, pc, endLink());
         drawLibrary();
         if (!lib.words && !lib.error && !lib.loading) { lib.loading = true; loadWords(); }
         return;
       }
 
       const cur = s.current;
-      const head = [h("p", { class: "count" }, `Round ${s.round}`), h("p", { class: "word" }, cur.word)];
+      const head = [h("p", { class: "count" }, `Round ${s.round} of ${s.settings.rounds}`), h("p", { class: "word" }, cur.word)];
       const msg = h("p", { class: "msg" });
 
       if (!cur.released) {
@@ -462,7 +513,7 @@
               n === 0 ? "Waiting for players to sign in" : `Send word to ${n} player${n === 1 ? "" : "s"}`),
             h("button", { class: "linkbtn", onclick: () => { newRound = true; render(); } }, "Pick a different word"),
             msg),
-          playersCard("lobby"));
+          playersCard("lobby"), endLink());
       }
 
       if (!cur.order) {
@@ -472,7 +523,7 @@
             h("button", { class: "wide", disabled: n === 0, onclick: (e) => act("shuffle", {}, e.target, msg) },
               n === 0 ? "Waiting for submissions" : `Close round and shuffle ${n + 1} definitions`),
             msg),
-          playersCard("collecting"));
+          playersCard("collecting"), endLink());
       }
 
       const list = cards();
@@ -481,12 +532,8 @@
       const guessers = (cid) => s.players.filter((p) => v[p.id] === cid);
       const guessed = Object.keys(v).length;
 
-      const hues = [355, 212, 28, 280, 165, 322, 48, 245, 95, 190];
-      const nameTag = (c) => {
-        const i = s.players.findIndex((p) => p.id === c.id);
-        return h("p", { class: "ptag", style: c.real || i < 0 ? null : `color:hsl(${hues[i % hues.length]} 70% var(--nameL))` },
-          c.real ? "Real definition" : c.author);
-      };
+      const nameTag = (c) => h("p", { class: "ptag", style: c.real || !colorOf(c.id) ? null : `color:${colorOf(c.id)}` },
+        c.real ? "Real definition" : c.author);
 
       if (view === "results") {
         const ranked = list.map((c, i) => ({ c, i, n: guessers(c.id).length })).sort((a, b) => a.n - b.n || a.i - b.i);
@@ -497,10 +544,15 @@
                 h("p", { class: "tally" }, `${n} guess${n === 1 ? "" : "es"}`), nameTag(c)),
               h("p", { class: "txt" }, c.text),
               n ? h("div", { class: "chips" }, guessers(c.id).map((p) => h("span", { class: "chip on" }, p.name))) : null)),
+            msg),
+          h("div", { class: "card" },
+            h("h2", {}, "Scores"), scoreboard(true),
             h("div", { class: "actions" },
-              h("button", { onclick: () => { newRound = true; render(); } }, "Next word"),
-              h("button", { class: "ghost", onclick: () => { view = "read"; recording = true; render(); } }, "Edit guesses")),
-            msg));
+              s.round >= s.settings.rounds
+                ? h("button", { onclick: (e) => act("end", {}, e.target, msg) }, "Final scores")
+                : h("button", { onclick: () => { newRound = true; render(); } }, "Next word"),
+              h("button", { class: "ghost", onclick: () => { view = "read"; recording = true; render(); } }, "Edit guesses"))),
+          s.round >= s.settings.rounds ? null : endLink());
       }
 
       if (guessed) recording = true;
@@ -536,7 +588,8 @@
             guessed ? h("button", { class: "linkbtn", onclick: () => { view = "results"; render(); } }, "Results") : null,
             h("button", { class: "linkbtn", onclick: (e) => { idx = 0; act("shuffle", {}, e.target, msg); } }, "Reshuffle"),
             h("button", { class: "linkbtn", onclick: (e) => act("shuffle", { reopen: true }, e.target, msg) }, "Reopen")),
-          msg));
+          msg),
+        endLink());
       if (keep) { const c = sc.firstChild; sc.scrollLeft = keep * (c.offsetWidth + gap); }
     }
 
