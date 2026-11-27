@@ -4,7 +4,7 @@ import { randomBytes, randomInt } from "node:crypto";
 
 type Player = { id: string; name: string; secret: string; at: number };
 type Meta = { hostKey: string; round: number; created: number };
-type Round = { word: string; definition: string; released: boolean; order: string[] | null };
+type Round = { word: string; definition: string; released: boolean; order: string[] | null; votes?: Record<string, string> };
 
 const db = () => getStore({ name: "dictionary-game", consistency: "strong" });
 const rid = (n = 9) => randomBytes(n).toString("base64url");
@@ -122,6 +122,21 @@ export default async (req: Request, context: Context) => {
       const subs = await loadSubs(body.g, meta.round);
       round.order = shuffle(["real", ...Object.keys(subs)]);
     }
+    await s.setJSON(roundKey(body.g, meta.round), round);
+    return json({ ok: true });
+  }
+
+  // Who guessed which card: { playerId: cardId }, where cardId is a player id or "real".
+  if (action === "votes" && req.method === "POST") {
+    const meta = await hostMeta(body.g, body.k);
+    if (!meta || !meta.round) return fail("Game not found", 404);
+    const votes: Record<string, string> = {};
+    const entries = body.votes && typeof body.votes === "object" ? Object.entries(body.votes) : [];
+    for (const [who, card] of entries.slice(0, 80)) {
+      if (/^[0-9a-f]{8}$/.test(who) && (card === "real" || /^[0-9a-f]{8}$/.test(String(card)))) votes[who] = String(card);
+    }
+    const round = (await s.get(roundKey(body.g, meta.round), { type: "json" })) as Round;
+    round.votes = votes;
     await s.setJSON(roundKey(body.g, meta.round), round);
     return json({ ok: true });
   }

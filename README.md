@@ -8,4 +8,5 @@ Deploy (Netlify project `dictionary-game-night` already exists):
     npx netlify-cli deploy --prod --site 5672967a-007b-466b-ae35-6b48117cb93b
 
 - `public/index.html` host and player screens
+- `words.txt` the word library (744 cards in 17 categories); run `python3 build-words.py` after editing to regenerate `public/words.json`
 - `netlify/functions/api.mts` API, stored in Netlify Blobs

@@ -62,6 +62,33 @@
   ol.reveal li.real .who { color: var(--ok); font-weight: 700; }
   .author { font-size: 14px; color: var(--soft); border-top: 1px solid var(--line); padding-top: 8px; margin: 12px 0 0; }
   .author.real { color: var(--ok); font-weight: 700; }
+  .chips { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-top: 8px; }
+  .chips.scroll { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 6px; margin: 10px -16px 0; padding-left: 16px; padding-right: 16px; scrollbar-width: none; }
+  .chips.scroll::-webkit-scrollbar { display: none; }
+  .chip { font: inherit; font-size: 15px; font-weight: 600; padding: 6px 12px; border-radius: 999px; white-space: nowrap;
+          border: 1px solid var(--line); background: transparent; color: var(--ink); cursor: pointer; flex: none; }
+  .chip.on { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .chip.add { border-style: dashed; color: var(--soft); font-weight: 500; }
+  .chiplabel { font-size: 13px; color: var(--soft); }
+  .scroller { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; margin: 12px -16px 0; padding: 0 16px 8px; scrollbar-width: none; }
+  .scroller::-webkit-scrollbar { display: none; }
+  .wcard { flex: 0 0 100%; min-width: 0; scroll-snap-align: center; background: var(--paper); border: 1px solid var(--line);
+           border-radius: 10px; padding: 16px; display: flex; flex-direction: column; min-height: 300px; }
+  .wcard .def { font-family: var(--serif); font-size: 20px; line-height: 1.4; margin: 0 0 16px; flex: 1; }
+  .letters { display: flex; flex-wrap: wrap; gap: 2px; margin: 12px 0 4px; }
+  .letters button { padding: 4px 0; width: 30px; font-size: 14px; background: transparent; color: var(--ink); border-color: transparent; }
+  .index h3 { font-family: var(--serif); font-size: 18px; margin: 16px 0 4px; border-bottom: 1px solid var(--line); scroll-margin-top: 8px; }
+  .index button { display: flex; width: 100%; justify-content: space-between; gap: 12px; align-items: baseline; text-align: left;
+                  background: transparent; color: var(--ink); border: 0; border-radius: 0; padding: 9px 0; font-weight: 400; }
+  .index button b { font-family: var(--serif); font-size: 18px; }
+  .index button span { font-size: 13px; color: var(--soft); text-align: right; }
+  .gcard { border-top: 1px solid var(--line); padding: 14px 0; }
+  .gcard:first-of-type { border-top: 0; }
+  .gcard .txt { font-family: var(--serif); font-size: 19px; margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+  .gcard.real .who { color: var(--ok); font-weight: 700; }
+  .who { font-size: 14px; color: var(--soft); margin: 2px 0 0; }
+  .tally { font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--soft); margin: 0 0 4px; }
+  .linkbtn { background: none; border: 0; padding: 4px 0; color: var(--soft); font-weight: 500; text-decoration: underline; font-size: 15px; }
 </style>
 </head>
 <body>
@@ -84,7 +111,7 @@
       else if (k === "value") el.value = v;
       else el.setAttribute(k, v === true ? "" : v);
     }
-    for (const kid of kids.flat()) {
+    for (const kid of kids.flat(Infinity)) {
       if (kid == null || kid === false) continue;
       el.append(kid.nodeType ? kid : document.createTextNode(String(kid)));
     }
@@ -131,7 +158,7 @@
     show(
       h("div", { class: "card" },
         h("h2", {}, "Run the game from your phone"),
-        h("p", { class: "meta" }, "Save the real definition, text everyone the sign-in link, send them the word, then read their fakes out shuffled with the real one."),
+        h("p", { class: "meta" }, "Pick a word from the library, text everyone the sign-in link, send them the word, read their fakes out shuffled with the real one, then record who guessed what."),
         btn,
         last ? h("div", { class: "actions" }, h("a", { class: "btn ghost wide", href: "#" + last }, "Resume my last game")) : null,
         msg),
@@ -233,17 +260,20 @@
   function host(g, k) {
     roleEl.textContent = "Game master";
     store.set("dg-host", `h.${g}.${k}`);
-    let state = null, sig = "", idx = 0, revealed = false, newRound = false;
-    const form = { word: "", definition: "" };
+    let state = null, sig = "", idx = 0, view = "read", newRound = false, votes = {};
+    const form = { word: "", definition: "", open: false };
     const invite = `${location.origin}/#j.${g}`;
+    const lib = { el: h("div", { class: "card" }), words: null, error: "", q: "", cat: "All", mode: "cards", order: [], jump: null };
 
     async function load(force) {
       try {
         const next = await api("state", { query: { g, k } });
         const nextSig = JSON.stringify(next);
-        if (state && next.round !== state.round) { idx = 0; revealed = false; }
+        const fresh = !state || next.round !== state.round;
+        if (fresh) { idx = 0; votes = { ...(next.current?.votes || {}) }; view = "read"; }
         const changed = nextSig !== sig;
         state = next; sig = nextSig;
+        if (fresh && allGuessed()) view = "results";
         if (changed || force) render();
       } catch (e) {
         if (!state) show(h("div", { class: "card" }, h("h2", {}, "Game not found"), h("p", { class: "meta" }, e.message),
@@ -256,7 +286,7 @@
       catch (e) { if (msg) msg.textContent = e.message; if (btn) btn.disabled = false; return false; }
     }
 
-    // mode: "lobby" (before the word goes out) or "collecting"
+    // ---------- players
     function playersCard(mode) {
       const s = state;
       const msg = h("p", { class: "msg" });
@@ -280,29 +310,145 @@
         msg);
     }
 
-    function roundForm() {
+    // ---------- word library
+    function shuffled(a) {
+      a = a.slice();
+      for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+      return a;
+    }
+    async function loadWords() {
+      try {
+        const res = await fetch("/words.json");
+        if (!res.ok) throw new Error();
+        lib.words = await res.json();
+        lib.order = shuffled(lib.words);
+      } catch { lib.error = "The word library didn't load. Check your connection and reload."; }
+      drawLibrary();
+    }
+    function filtered() {
+      const q = lib.q.trim().toLowerCase();
+      return lib.order.filter((x) => (lib.cat === "All" || x.c === lib.cat) &&
+        (!q || x.w.toLowerCase().includes(q) || x.d.toLowerCase().includes(q)));
+    }
+    async function useWord(x, btn, msg) {
+      if (await act("round", { word: x.w, definition: x.d }, btn, msg)) { newRound = false; render(); }
+    }
+    function drawLibrary() {
+      const el = lib.el;
+      const title = h("h2", {}, `Round ${state.round + 1}: pick a word`);
+      if (lib.error) return el.replaceChildren(title, h("p", { class: "msg" }, lib.error), ownWord());
+      if (!lib.words) return el.replaceChildren(title, h("p", { class: "meta" }, "Loading the word library…"));
+
+      const cats = ["All", ...new Set(lib.words.map((x) => x.c))];
+      const list = filtered();
       const msg = h("p", { class: "msg" });
-      const d = h("textarea", { id: "d", maxlength: "500", placeholder: "Only you see this until the read-out", oninput: (e) => form.definition = e.target.value });
+      const search = h("input", { type: "search", placeholder: `Search ${lib.words.length} words and definitions`, "aria-label": "Search words",
+        value: lib.q, oninput: (e) => { lib.q = e.target.value; drawBody(); } });
+      const tabs = h("div", { class: "chips" },
+        ["cards", "index"].map((m) => h("button", { class: "chip" + (lib.mode === m ? " on" : ""), onclick: () => { lib.mode = m; drawLibrary(); } }, m === "cards" ? "Cards" : "Index")),
+        h("button", { class: "chip", onclick: () => { lib.order = shuffled(lib.words); lib.mode = "cards"; drawLibrary(); } }, "Shuffle"));
+      const catRow = h("div", { class: "chips scroll" }, cats.map((c) =>
+        h("button", { class: "chip" + (lib.cat === c ? " on" : ""), onclick: () => { lib.cat = c; drawLibrary(); } }, c)));
+      const bodyEl = h("div", {});
+      el.replaceChildren(...[title, search, catRow, tabs, bodyEl, msg, ownWord(),
+        newRound ? h("div", { class: "actions" }, h("button", { class: "ghost", onclick: () => { newRound = false; render(); } }, "Back")) : null].filter(Boolean));
+
+      function drawBody() {
+        const items = filtered();
+        if (!items.length) return bodyEl.replaceChildren(h("p", { class: "meta", style: "margin-top:14px" }, "No words match. Try another search or category."));
+        if (lib.mode === "index") {
+          const sorted = items.slice().sort((a, b) => a.w.localeCompare(b.w));
+          const letters = [...new Set(sorted.map((x) => x.w[0].toUpperCase()))];
+          const groups = letters.map((L) => {
+            const hd = h("h3", { id: "L-" + L }, L);
+            return [hd, sorted.filter((x) => x.w[0].toUpperCase() === L).map((x) =>
+              h("button", { onclick: () => { lib.mode = "cards"; lib.jump = x.w; drawLibrary(); } }, h("b", {}, x.w), h("span", {}, x.c)))];
+          });
+          return bodyEl.replaceChildren(
+            h("p", { class: "meta", style: "margin:12px 0 0" }, `${sorted.length} words. Tap one to open its card.`),
+            h("div", { class: "letters" }, letters.map((L) => h("button", { "aria-label": `Jump to ${L}`,
+              onclick: () => document.getElementById("L-" + L)?.scrollIntoView({ behavior: "smooth", block: "start" }) }, L))),
+            h("div", { class: "index" }, groups));
+        }
+        const pos = h("span", { class: "meta" }, `1 of ${items.length}`);
+        const sc = h("div", { class: "scroller", tabindex: "0", "aria-label": "Word cards. Swipe sideways." }, items.map((x) =>
+          h("div", { class: "wcard", "data-w": x.w },
+            h("p", { class: "count" }, x.c),
+            h("p", { class: "word" }, x.w),
+            h("p", { class: "pos" }, x.p === "n" ? "noun" : x.p === "v" ? "verb" : x.p === "adj" ? "adjective" : x.p === "adv" ? "adverb" : "preposition"),
+            h("p", { class: "def" }, x.d),
+            h("button", { class: "wide", onclick: (e) => useWord(x, e.target, msg) }, "Use this word"))));
+        const step = (dir) => { const c = sc.firstChild; if (c) sc.scrollBy({ left: dir * (c.offsetWidth + 12), behavior: "smooth" }); };
+        sc.addEventListener("scroll", () => {
+          const c = sc.firstChild; if (!c) return;
+          pos.textContent = `${Math.min(items.length, Math.round(sc.scrollLeft / (c.offsetWidth + 12)) + 1)} of ${items.length}`;
+        }, { passive: true });
+        sc.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+        bodyEl.replaceChildren(sc,
+          h("div", { class: "row", style: "justify-content:space-between" },
+            h("button", { class: "ghost small", onclick: () => step(-1) }, "Previous"), pos,
+            h("button", { class: "ghost small", onclick: () => step(1) }, "Next")));
+        if (lib.jump) {
+          const target = [...sc.children].find((c) => c.getAttribute("data-w") === lib.jump);
+          lib.jump = null;
+          if (target) requestAnimationFrame(() => { sc.scrollLeft = target.offsetLeft - sc.offsetLeft; });
+        }
+      }
+      drawBody();
+    }
+    function ownWord() {
+      if (!form.open) return h("button", { class: "linkbtn", onclick: () => { form.open = true; drawLibrary(); } }, "Use my own word instead");
+      const msg = h("p", { class: "msg" });
+      const d = h("textarea", { id: "d", maxlength: "500", oninput: (e) => form.definition = e.target.value });
       d.value = form.definition;
-      const w = h("input", { id: "w", placeholder: "e.g. zax", autocomplete: "off", autocapitalize: "none", value: form.word, oninput: (e) => form.word = e.target.value });
-      const go = h("button", { class: "wide", onclick: async () => {
+      const w = h("input", { id: "w", autocomplete: "off", autocapitalize: "none", value: form.word, oninput: (e) => form.word = e.target.value });
+      const go = h("button", { onclick: async () => {
         if (!form.word.trim() || !form.definition.trim()) { msg.textContent = "Enter the real definition and the word."; return; }
-        const body = { word: form.word, definition: form.definition };
-        if (await act("round", body, go, msg)) { form.word = ""; form.definition = ""; newRound = false; render(); }
+        if (await act("round", { word: form.word, definition: form.definition }, go, msg)) { form.word = ""; form.definition = ""; form.open = false; newRound = false; render(); }
       } }, "Save");
-      return h("div", { class: "card" },
-        h("h2", {}, `Round ${state.round + 1}: real definition first`),
+      return h("div", {},
         h("label", { for: "d" }, "Real definition"), d,
         h("label", { for: "w" }, "Word"), w,
-        h("p", { class: "meta" }, "Saving doesn't show players anything. You send the word in the next step."),
-        h("div", { class: "actions" }, go,
-          newRound ? h("button", { class: "ghost wide", onclick: () => { newRound = false; render(); } }, "Back") : null),
-        msg);
+        h("div", { class: "actions" }, go, h("button", { class: "ghost", onclick: () => { form.open = false; drawLibrary(); } }, "Cancel")), msg);
+    }
+
+    // ---------- guesses
+    function cards() {
+      const s = state, cur = s.current;
+      return (cur.order || []).filter((id) => id === "real" || s.subs[id] != null).map((id) => ({
+        id, real: id === "real",
+        text: id === "real" ? cur.definition : s.subs[id],
+        author: id === "real" ? "The real definition" : (s.players.find((p) => p.id === id)?.name || "Removed player"),
+      }));
+    }
+    function liveVotes() {
+      const ids = new Set(cards().map((c) => c.id));
+      const out = {};
+      for (const p of state.players) if (votes[p.id] && ids.has(votes[p.id])) out[p.id] = votes[p.id];
+      return out;
+    }
+    function allGuessed() {
+      if (!state?.current?.order || !state.players.length) return false;
+      const v = liveVotes();
+      return state.players.every((p) => v[p.id]);
+    }
+    function setVote(pid, cardId, msg) {
+      if (cardId) votes[pid] = cardId; else delete votes[pid];
+      api("votes", { body: { g, k, votes } }).catch((e) => { if (msg) msg.textContent = "Couldn't save that guess. " + e.message; });
+      if (allGuessed()) view = "results";
+      render();
     }
 
     function render() {
       const s = state;
-      if (!s.round || newRound) return show(roundForm(), playersCard("lobby"));
+      if (!s.round || newRound) {
+        const pc = playersCard("lobby");
+        if (app.firstChild === lib.el && app.children.length === 2) { app.lastChild.replaceWith(pc); return; }
+        show(lib.el, pc);
+        drawLibrary();
+        if (!lib.words && !lib.error && !lib.loading) { lib.loading = true; loadWords(); }
+        return;
+      }
 
       const cur = s.current;
       const head = [h("p", { class: "count" }, `Round ${s.round}`), h("p", { class: "word" }, cur.word)];
@@ -313,8 +459,10 @@
         return show(
           h("div", { class: "card" }, head,
             h("p", { class: "pos" }, "Real definition saved. Players can't see the word yet."),
+            h("p", { class: "meta" }, cur.definition),
             h("button", { class: "wide", disabled: n === 0, onclick: (e) => act("release", {}, e.target, msg) },
               n === 0 ? "Waiting for players to sign in" : `Send word to ${n} player${n === 1 ? "" : "s"}`),
+            h("div", { class: "actions" }, h("button", { class: "ghost small", onclick: () => { newRound = true; render(); } }, "Pick a different word")),
             msg),
           playersCard("lobby"));
       }
@@ -330,39 +478,68 @@
           playersCard("collecting"));
       }
 
-      const order = cur.order.filter((id) => id === "real" || s.subs[id] != null);
-      const textOf = (id) => id === "real" ? cur.definition : s.subs[id];
-      const nameOf = (id) => id === "real" ? "The real definition" : (s.players.find((p) => p.id === id)?.name || "Removed player");
+      const list = cards();
+      const v = liveVotes();
+      const nameOf = (pid) => s.players.find((p) => p.id === pid)?.name || "?";
+      const guessers = (cid) => s.players.filter((p) => v[p.id] === cid);
+      const guessed = Object.keys(v).length;
 
-      if (revealed) {
+      if (view === "results") {
+        const ranked = list.map((c, i) => ({ c, i, n: guessers(c.id).length })).sort((a, b) => a.n - b.n || a.i - b.i);
         return show(
           h("div", { class: "card" }, head,
-            h("p", { class: "pos" }, "Who wrote what"),
-            h("ol", { class: "reveal" }, order.map((id) =>
-              h("li", { class: id === "real" ? "real" : "" }, textOf(id), h("span", { class: "who" }, nameOf(id))))),
+            h("p", { class: "pos" }, "Results, fewest guesses first"),
+            ranked.map(({ c, n }) => h("div", { class: "gcard" + (c.real ? " real" : "") },
+              h("p", { class: "tally" }, `${n} guess${n === 1 ? "" : "es"}`),
+              h("p", { class: "txt" }, c.text),
+              h("p", { class: "who" }, c.real ? "The real definition" : `Written by ${c.author}`),
+              n ? h("p", { class: "who" }, `Guessed by ${guessers(c.id).map((p) => p.name).join(", ")}`) : null)),
             h("div", { class: "actions" },
               h("button", { onclick: () => { newRound = true; render(); } }, "Next word"),
-              h("button", { class: "ghost", onclick: () => { revealed = false; render(); } }, "Back to reading")),
+              h("button", { class: "ghost", onclick: () => { view = "guess"; render(); } }, "Edit guesses")),
             msg));
       }
 
-      idx = Math.min(idx, order.length - 1);
-      const id = order[idx];
-      const last = idx === order.length - 1;
+      if (view === "guess") {
+        return show(
+          h("div", { class: "card" }, head,
+            h("p", { class: "pos" }, `Guesses recorded: ${guessed} of ${s.players.length}`),
+            h("p", { class: "meta" }, "Tap a name under the definition that player guessed. The cards sort themselves once everyone has a guess."),
+            list.map((c, i) => {
+              const here = guessers(c.id);
+              const free = s.players.filter((p) => !v[p.id] && p.id !== c.id);
+              return h("div", { class: "gcard" + (c.real ? " real" : "") },
+                h("p", { class: "tally" }, `Definition ${i + 1}`),
+                h("p", { class: "txt" }, c.text),
+                h("p", { class: "who" }, c.real ? "The real definition" : `Written by ${c.author}`),
+                h("div", { class: "chips" },
+                  here.map((p) => h("button", { class: "chip on", "aria-label": `Remove ${p.name}'s guess`, onclick: () => setVote(p.id, null, msg) }, `${p.name} ✕`)),
+                  free.map((p) => h("button", { class: "chip add", "aria-label": `${p.name} guessed definition ${i + 1}`, onclick: () => setVote(p.id, c.id, msg) }, `+ ${p.name}`))));
+            }),
+            h("div", { class: "actions" },
+              h("button", { onclick: () => { view = "results"; render(); } }, "Show results now"),
+              h("button", { class: "ghost", onclick: () => { view = "read"; render(); } }, "Back to reading")),
+            msg));
+      }
+
+      idx = Math.min(idx, list.length - 1);
+      const c = list[idx];
+      const last = idx === list.length - 1;
       show(
         h("div", { class: "card" }, head,
-          h("p", { class: "count" }, `Definition ${idx + 1} of ${order.length}`),
-          h("p", { class: "reading" }, textOf(id)),
-          h("p", { class: "author" + (id === "real" ? " real" : "") }, id === "real" ? "The real definition" : `Written by ${nameOf(id)}`),
+          h("p", { class: "count" }, `Definition ${idx + 1} of ${list.length}`),
+          h("p", { class: "reading" }, c.text),
+          h("p", { class: "author" + (c.real ? " real" : "") }, c.real ? "The real definition" : `Written by ${c.author}`),
           h("div", { class: "actions" },
             h("button", { class: "ghost", disabled: idx === 0, onclick: () => { idx--; render(); } }, "Previous"),
             last
-              ? h("button", { class: "grow", onclick: () => { revealed = true; render(); } }, "Show full list")
+              ? h("button", { class: "grow", onclick: () => { view = "guess"; render(); } }, "Record guesses")
               : h("button", { class: "grow", onclick: () => { idx++; render(); } }, "Next")),
           msg),
         h("div", { class: "card" },
-          h("p", { class: "meta" }, "Only you see the names. Read each definition aloud, take votes, then show the full list."),
+          h("p", { class: "meta" }, "Only you see the names. Read each definition aloud, then record who guessed which."),
           h("div", { class: "actions" },
+            h("button", { class: "ghost small", onclick: () => { view = "guess"; render(); } }, "Record guesses"),
             h("button", { class: "ghost small", onclick: (e) => { idx = 0; act("shuffle", {}, e.target, msg); } }, "Reshuffle"),
             h("button", { class: "ghost small", onclick: (e) => act("shuffle", { reopen: true }, e.target, msg) }, "Reopen submissions"))));
     }

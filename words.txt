@@ -1,0 +1,777 @@
+# Tools & Trades
+zax|n|A slater's tool for cutting and punching nail holes in roof slates
+adze|n|A tool like an axe with the blade set at right angles to the handle, used for shaping wood
+froe|n|A cleaving tool with a blade at right angles to its handle, struck with a mallet to split wood along the grain
+burin|n|A steel tool with a sharp bevelled tip used for engraving metal or wood
+spokeshave|n|A small two-handled plane for shaping curved wooden surfaces
+swage|n|A shaped die or tool used to bend or form cold metal
+snath|n|The long curved shaft of a scythe
+fid|n|A tapered pin of wood or bone used to open the strands of a rope for splicing
+dibble|n|A pointed hand tool for making holes in soil for seeds or bulbs
+trammel|n|An instrument for drawing ellipses; also an adjustable hook for hanging a pot over a fire
+bodkin|n|A blunt, thick needle with a large eye for drawing tape or cord through a hem
+pritchel|n|A blacksmith's punch used for making nail holes in horseshoes
+fuller|n|A blacksmith's tool for making grooves in iron; also a person who cleans and thickens cloth
+croze|n|A cooper's tool for cutting the groove in barrel staves into which the head fits
+peavey|n|A lumberjack's lever with a pointed tip and a hinged hook for rolling logs
+gimlet|n|A small T-handled tool with a screw tip for boring holes
+scutch|v|To beat flax or hemp to separate the usable fibres from the woody stalk
+heddle|n|One of the looped wires or cords in a loom through which a warp thread passes
+niddy-noddy|n|A hand-held wooden frame for winding yarn into skeins
+wimble|n|An old tool for boring holes, such as a brace or gimlet
+planish|v|To flatten or smooth sheet metal by hammering or rolling
+whitesmith|n|A person who makes articles from tin or who polishes and finishes iron goods
+chandler|n|A maker or seller of candles; later, a dealer in ship's supplies
+wainwright|n|A builder and repairer of wagons
+fletcher|n|A maker of arrows
+cordwainer|n|A shoemaker who works with new leather
+lorimer|n|A maker of bits, spurs and other small metal parts of a horse's harness
+ostler|n|A person employed to look after the horses of people staying at an inn
+tranter|n|A person who carried goods for hire with a horse and cart
+knacker|n|A person who buys and disposes of dead or worn-out animals
+puddler|n|A worker who stirred molten pig iron in a furnace to turn it into wrought iron
+lapidary|n|A person who cuts, polishes or engraves gemstones
+costermonger|n|A person who sells fruit and vegetables from a street barrow
+sawyer|n|A person who saws timber for a living
+webster|n|An old word for a weaver
+arkwright|n|A maker of wooden chests
+mangle|n|A machine with rollers for wringing water from wet laundry
+quern|n|A simple hand mill of two stones for grinding grain
+besom|n|A broom made of twigs tied around a stick
+skep|n|A beehive made of coiled straw
+riddle|n|A large coarse sieve for separating soil, gravel or cinders
+hod|n|A V-shaped trough on a pole for carrying bricks or mortar on the shoulder
+swarf|n|Fine chips or filings produced by machining metal
+kerf|n|The slit made by a saw
+
+# Animals
+gerenuk|n|A long-necked East African antelope that stands on its hind legs to browse
+aye-aye|n|A nocturnal lemur of Madagascar with a long thin middle finger for extracting grubs
+potoo|n|A nocturnal Central and South American bird that perches upright and resembles a broken branch
+hoatzin|n|A South American bird whose chicks have claws on their wings
+tenrec|n|A small insect-eating mammal of Madagascar, some kinds resembling hedgehogs
+zorilla|n|A striped African member of the weasel family that sprays a foul fluid like a skunk
+dik-dik|n|A very small antelope of eastern and southern Africa
+kinkajou|n|A fruit-eating rainforest mammal of the raccoon family with a prehensile tail
+olm|n|A blind, pale cave-dwelling salamander of southeastern Europe
+tuatara|n|A lizard-like New Zealand reptile, the sole survivor of an ancient order
+quokka|n|A small short-tailed wallaby of southwestern Australia
+numbat|n|A striped termite-eating marsupial of Western Australia
+saiga|n|A steppe antelope with a large swollen, drooping nose
+binturong|n|A shaggy tree-dwelling civet of Southeast Asia with a prehensile tail
+coati|n|A long-snouted, ring-tailed relative of the raccoon found in the Americas
+caracal|n|A medium-sized wild cat with long black ear tufts
+markhor|n|A large wild goat of Central Asia with spiralled horns
+takin|n|A heavily built goat-antelope of the eastern Himalayas
+nilgai|n|A large Indian antelope, the male of which is bluish-grey
+dugong|n|A plant-eating sea mammal of the Indian Ocean related to the manatee
+remora|n|A fish with a sucker on its head by which it attaches to sharks and other large fish
+wobbegong|n|A flat, fringed, well-camouflaged carpet shark of Australian waters
+lamprey|n|A jawless eel-like fish with a round sucking mouth lined with teeth
+hagfish|n|A jawless, eel-shaped sea scavenger that produces large amounts of slime
+caddis|n|A moth-like insect whose aquatic larva builds a protective case of sand or twigs
+ichneumon|n|A slender wasp whose larvae develop as parasites inside other insects
+frass|n|The powdery droppings or debris left by insect larvae
+fewmets|n|The droppings of a deer or other hunted animal, as examined by a hunter
+spraint|n|The dung of an otter
+tod|n|A fox, in Scottish and northern English dialect
+leveret|n|A hare in its first year
+elver|n|A young eel
+eyas|n|A young hawk taken from the nest for training in falconry
+shoat|n|A young pig just after weaning
+gilt|n|A young female pig that has not yet had a litter
+hogget|n|A sheep between one and two years old
+wether|n|A castrated male sheep
+smolt|n|A young salmon at the stage when it first migrates to the sea
+kelt|n|A salmon that has spawned
+grilse|n|A salmon returning to fresh water after a single winter at sea
+dewlap|n|A fold of loose skin hanging from the neck of cattle and some other animals
+fetlock|n|The joint of a horse's leg just above the hoof
+withers|n|The highest part of a horse's back, at the base of the neck
+gaskin|n|The muscular part of a horse's hind leg between the stifle and the hock
+bellwether|n|The leading sheep of a flock, with a bell on its neck
+grimalkin|n|An old female cat
+
+# Plants & Fungi
+drupe|n|A fleshy fruit with a single hard stone, such as a plum or cherry
+achene|n|A small dry one-seeded fruit that does not split open, such as a sunflower seed
+samara|n|A winged dry fruit, such as that of the maple or ash
+pappus|n|The tuft of hairs on a seed, such as a dandelion's, that helps it drift on the wind
+bract|n|A modified leaf beneath a flower or flower cluster
+stipule|n|A small leaf-like outgrowth at the base of a leaf stalk
+corm|n|A swollen underground stem base that stores food, as in a crocus
+culm|n|The hollow jointed stem of a grass or sedge
+awn|n|A stiff bristle growing from the ear of barley, rye and other grasses
+glume|n|One of the pair of dry bracts at the base of a grass spikelet
+mast|n|The fallen nuts of forest trees such as beech and oak, especially as food for pigs
+duff|n|The layer of decaying leaves and twigs on a forest floor
+coppice|n|Woodland in which trees are periodically cut to ground level to stimulate new shoots
+pollard|n|A tree whose top branches have been cut back to the trunk to encourage dense new growth
+withy|n|A tough flexible willow branch used for tying or basketry
+osier|n|A small willow whose long flexible shoots are used in basket making
+bast|n|Fibrous inner bark, used for making rope and matting
+burl|n|A rounded knotty growth on a tree trunk, prized for veneer
+gall|n|An abnormal growth on a plant caused by insects, fungi or bacteria
+hypha|n|One of the thread-like filaments that make up the body of a fungus
+sclerotium|n|A hard compact mass of fungal threads that can lie dormant through harsh conditions
+volva|n|The cup-like sheath at the base of the stalk of certain mushrooms
+ergot|n|A fungal disease of rye and other cereals that forms black growths toxic to humans
+tilth|n|The condition of soil that has been prepared for sowing
+marcescent|adj|(Of leaves) withering but staying attached to the stem
+glabrous|adj|Smooth and free from hair or down
+glaucous|adj|Covered with a pale waxy or powdery bloom, like a grape or plum
+etiolated|adj|(Of a plant) pale and spindly from being grown without light
+espalier|n|A fruit tree trained to grow flat against a wall or frame
+pleach|v|To interlace the branches of trees or shrubs to form a hedge or arbour
+tussock|n|A dense clump of grass
+bosky|adj|Covered with trees or bushes
+frondescence|n|The process or period of putting out leaves
+dehiscence|n|The splitting open of a seed pod or similar structure at maturity
+nutation|n|The slow circular swaying of the tip of a growing plant shoot
+vernalization|n|Exposure of seeds or plants to cold in order to trigger flowering
+
+# Food & Drink
+frumenty|n|An old dish of hulled wheat boiled in milk and flavoured with sugar and spices
+posset|n|A drink of hot milk curdled with ale or wine, formerly taken as a remedy
+syllabub|n|A dessert of whipped cream flavoured with wine or sherry
+flummery|n|A soft pudding made from oatmeal or flour; also, empty flattery
+junket|n|A dish of sweetened milk curds set with rennet
+pottage|n|A thick soup or stew of vegetables and sometimes meat
+salmagundi|n|A dish of chopped meat, anchovies, eggs and onions arranged in rows
+kedgeree|n|A dish of rice, smoked fish and hard-boiled eggs
+scrapple|n|A loaf of pork scraps boiled with cornmeal, sliced and fried
+haslet|n|A meatloaf of chopped and seasoned pig's offal
+brawn|n|Meat from a pig's or calf's head, boiled and pressed in jelly
+sweetbread|n|The thymus gland or pancreas of a calf or lamb, used as food
+chitterlings|n|The small intestines of a pig, cooked as food
+verjuice|n|A sour juice pressed from crab apples or unripe grapes, used in cooking
+garum|n|A fermented fish sauce used as a seasoning in ancient Rome
+metheglin|n|A spiced or medicated variety of mead
+perry|n|An alcoholic drink made from fermented pear juice
+scrumpy|n|Rough, strong cider, especially from the west of England
+negus|n|A hot drink of port, sugar, lemon and spice
+shrub|n|A drink made of sweetened fruit juice and vinegar or spirits
+switchel|n|A drink of water, vinegar and ginger sweetened with molasses
+orgeat|n|A sweet syrup made from almonds and orange-flower water
+ullage|n|The amount by which a cask or bottle falls short of being full
+must|n|Grape juice before or during fermentation
+lees|n|The sediment that settles at the bottom of a cask of wine
+marc|n|The skins and pulp left after grapes are pressed; a brandy distilled from them
+wort|n|The sweet liquid drained from mashed malt before it is fermented into beer
+barm|n|The froth that forms on fermenting malt liquor, used as a leaven
+sippet|n|A small piece of toast or fried bread for dipping in soup or gravy
+bannock|n|A round, flat loaf of oat or barley meal
+farl|n|A thin triangular cake of oatmeal or flour
+pikelet|n|A thin kind of crumpet
+dariole|n|A small cup-shaped mould in which an individual dish is cooked and served
+quenelle|n|A small poached dumpling of finely minced fish or meat
+gremolata|n|A garnish of chopped parsley, garlic and lemon zest
+mirepoix|n|A mixture of diced onion, carrot and celery used as a flavour base
+chiffonade|n|Leafy herbs or vegetables cut into fine ribbons
+macedoine|n|A mixture of diced fruit or vegetables
+gallimaufry|n|A hash of odds and ends; a confused jumble
+spatchcock|v|To split a bird open along the backbone and flatten it for grilling
+coddle|v|To cook an egg gently in water just below boiling
+sparge|v|To sprinkle hot water over malt in brewing to rinse out the sugars
+kickshaw|n|A fancy but insubstantial dish; a trinket
+
+# Clothing & Textiles
+aglet|n|The small sheath at the end of a shoelace
+gusset|n|A piece of fabric sewn into a garment to strengthen or enlarge it
+placket|n|An opening or slit in a garment for fastenings or access to a pocket
+gorget|n|A piece of armour or cloth covering the throat
+wimple|n|A cloth headdress covering the head, neck and sides of the face, worn by medieval women and some nuns
+snood|n|An ornamental hairnet or fabric bag worn over the hair at the back of the head
+jabot|n|An ornamental frill or ruffle on the front of a shirt or blouse
+peplum|n|A short flared strip of fabric attached at the waist of a jacket or dress
+farthingale|n|A hooped petticoat formerly worn under skirts to extend them
+kirtle|n|A woman's gown or outer petticoat; a man's tunic
+doublet|n|A man's short close-fitting padded jacket of the 14th to 17th centuries
+jerkin|n|A man's close-fitting sleeveless jacket, typically of leather
+tabard|n|A short sleeveless coat open at the sides, worn by heralds
+surcoat|n|A loose robe worn over armour
+puttee|n|A long strip of cloth wound spirally round the leg from ankle to knee
+galligaskins|n|Loose wide breeches worn in the 16th and 17th centuries
+spatterdash|n|A long legging worn to protect stockings from mud
+brogan|n|A coarse, stout leather shoe reaching to the ankle
+patten|n|A shoe or clog with a raised sole or iron ring to lift the wearer above mud
+sabot|n|A shoe carved from a single block of wood
+chopine|n|A woman's shoe with a very high platform sole, fashionable in the 16th century
+mantua|n|A woman's loose gown of the 17th and 18th centuries
+pelisse|n|A woman's long fitted cloak with armholes or sleeves
+tippet|n|A long narrow strip of fur or cloth worn over the shoulders
+fichu|n|A small triangular shawl worn around a woman's shoulders and neck
+busk|n|A stiff strip of wood, whalebone or steel in the front of a corset
+dickey|n|A false shirt front
+ruche|n|A frill or pleat of fabric used as decoration on a garment
+selvage|n|The self-finished edge of woven fabric that keeps it from unravelling
+shoddy|n|An inferior cloth made from shredded woollen rags
+fustian|n|A thick, hard-wearing twilled cloth; also, pompous speech
+bombazine|n|A twilled dress fabric of worsted and silk or cotton, formerly dyed black for mourning
+linsey-woolsey|n|A coarse fabric woven of linen and wool
+grosgrain|n|A heavy ribbed fabric, typically of silk or rayon
+dimity|n|A sheer cotton fabric woven with raised stripes or checks
+nankeen|n|A yellowish cotton cloth, originally from China
+osnaburg|n|A coarse, heavy linen or cotton fabric used for sacks and work clothes
+drugget|n|A coarse woven fabric used as a floor covering
+ticking|n|A strong, tightly woven fabric used to cover mattresses and pillows
+passementerie|n|Decorative trimming such as tassels, braid and fringe
+frogging|n|Ornamental braided fastenings on the front of a coat
+purfle|n|An ornamental border, especially the inlaid edge of a violin
+tatterdemalion|n|A person in tattered clothing
+
+# Architecture & Building
+corbel|n|A projection jutting from a wall to support a structure above it
+quoin|n|A dressed stone at the external corner of a building
+soffit|n|The underside of an arch, balcony or overhanging eaves
+spandrel|n|The roughly triangular space between the curve of an arch and the rectangle enclosing it
+squinch|n|A small arch built across the interior corner of a square room to support a dome
+pendentive|n|A curved triangle of vaulting that carries a dome over a square space
+voussoir|n|A wedge-shaped stone used in building an arch
+architrave|n|The main beam resting across the tops of columns; also the moulded frame around a door
+entasis|n|The slight bulge given to the shaft of a column to correct the illusion of concavity
+metope|n|A square space between the grooved blocks in a Doric frieze
+caryatid|n|A stone carving of a draped female figure used as a pillar
+telamon|n|A male figure used as a supporting pillar
+oriel|n|A bay window projecting from an upper storey, supported from below by brackets
+clerestory|n|The upper part of a church nave wall, containing a row of windows
+narthex|n|An antechamber or porch at the western entrance of a church
+ambulatory|n|A covered walkway, especially the aisle round the east end of a church
+reredos|n|An ornamental screen covering the wall behind an altar
+misericord|n|A ledge under a hinged choir-stall seat, giving support to someone standing
+garderobe|n|A toilet in a medieval castle
+machicolation|n|An opening in the floor of a projecting parapet through which missiles could be dropped on attackers
+barbican|n|A fortified outpost or gateway defending the entrance to a castle
+bailey|n|The outer wall of a castle, or the courtyard it encloses
+merlon|n|The solid part of a battlement between two openings
+crenel|n|An opening in a battlement, between two solid sections
+oubliette|n|A secret dungeon reached only through a trapdoor in its ceiling
+undercroft|n|The crypt or vaulted cellar of a church or other building
+mullion|n|A vertical bar between the panes of a window
+transom|n|A horizontal bar across a window, or a window above a door
+muntin|n|A strip of wood or metal separating panes of glass in a window
+newel|n|The post at the top or bottom of a flight of stairs that supports the handrail
+baluster|n|One of the short pillars supporting a handrail
+wainscot|n|Wooden panelling on the lower part of a room's walls
+dado|n|The lower part of an interior wall when decorated differently from the upper part
+purlin|n|A horizontal beam along the length of a roof, supporting the rafters
+nogging|n|Brickwork filling the spaces in a timber frame
+harling|n|A rough exterior wall coating of lime and gravel, used in Scotland
+pargeting|n|Ornamental plasterwork on the outside of a building
+lych-gate|n|A roofed gateway to a churchyard, where a coffin formerly awaited the clergy
+belvedere|n|A raised turret or summerhouse built to command a fine view
+loggia|n|A gallery or room open to the air on one or more sides
+ha-ha|n|A ditch with a wall on its inner side, forming a garden boundary that does not interrupt the view
+ginnel|n|A narrow passage between buildings
+ogive|n|A pointed arch; also the curved nose of a bullet or rocket
+
+# Nautical
+orlop|n|The lowest deck of a wooden sailing ship with three or more decks
+futtock|n|One of the curved timbers forming a rib of a wooden ship
+garboard|n|The first plank on a ship's hull next to the keel
+strake|n|A continuous line of planking or plating running the length of a hull
+thwart|n|A seat running across a rowing boat
+gunwale|n|The upper edge of the side of a boat
+scupper|n|A hole in a ship's side to drain water from the deck
+binnacle|n|The housing for a ship's compass
+taffrail|n|The rail round the stern of a ship
+bowsprit|n|A spar projecting forward from the bow of a sailing ship
+baggywrinkle|n|Frayed-out rope wound round rigging to prevent the sails from chafing
+ratline|n|One of the small ropes fastened across a ship's shrouds to form a ladder
+deadeye|n|A round wooden block with three holes, used to tighten a ship's shrouds
+bitts|n|A pair of posts on a ship's deck for fastening mooring lines
+cathead|n|A beam projecting from a ship's bow, used for raising the anchor
+hawse|n|The part of a ship's bow with the holes through which the anchor cables pass
+kedge|n|A small anchor used to haul a ship along by its cable
+sheet|n|A rope attached to the lower corner of a sail to control it
+painter|n|A rope attached to the bow of a boat for tying it up
+leech|n|The after edge of a fore-and-aft sail
+luff|n|The forward edge of a fore-and-aft sail
+clew|n|The lower or after corner of a sail
+lazarette|n|A storage space in the stern of a boat
+coaming|n|A raised border round a ship's hatch to keep out water
+freeboard|n|The height of a ship's side between the waterline and the deck
+tumblehome|n|The inward slope of a ship's sides above the waterline
+scuttlebutt|n|A cask of drinking water on a ship's deck; hence, gossip
+holystone|n|A piece of soft sandstone used for scrubbing a ship's decks
+marlinspike|n|A pointed metal tool for separating strands of rope in splicing
+oakum|n|Loose fibre picked from old rope, used for caulking the seams of wooden ships
+dunnage|n|Loose material packed around a ship's cargo to keep it from shifting
+lagan|n|Goods sunk at sea and marked with a buoy so they can be recovered
+dogwatch|n|Either of two short watches on a ship, from 4 to 6 p.m. and 6 to 8 p.m.
+supercargo|n|A merchant ship's officer in charge of the cargo and its sale
+careen|v|To turn a ship on its side for cleaning or repair
+warp|v|To move a ship by hauling on a rope fixed to a stationary object
+gybe|v|To swing a sail across a following wind
+scud|v|To run before a gale with little or no sail
+ahull|adv|With all sails furled and the helm lashed, riding out a storm
+abaft|prep|Nearer the stern than; behind
+athwart|prep|From side to side of; across
+
+# Weather & Earth
+virga|n|Streaks of rain that evaporate before reaching the ground
+graupel|n|Soft small pellets of snow coated in ice
+rime|n|Frost formed when fog droplets freeze onto cold objects
+haar|n|A cold sea fog on the east coast of England or Scotland
+derecho|n|A widespread, long-lived straight-line windstorm associated with a band of thunderstorms
+haboob|n|A violent dust storm of the kind that occurs in Sudan and other deserts
+williwaw|n|A sudden violent gust of cold wind descending from a mountainous coast to the sea
+simoom|n|A hot, dry, dust-laden wind of the Arabian and Saharan deserts
+foehn|n|A warm dry wind blowing down the lee side of a mountain range
+katabatic|adj|(Of a wind) caused by cold dense air flowing downhill
+sastrugi|n|Ridges on a snow surface carved by the wind
+firn|n|Granular snow on the upper part of a glacier that has not yet been compressed into ice
+bergschrund|n|A deep crevasse where a glacier pulls away from the mountainside
+moraine|n|A mass of rocks and sediment carried and deposited by a glacier
+esker|n|A long winding ridge of gravel deposited by a stream flowing under a glacier
+drumlin|n|A low oval hill of glacial debris
+kame|n|A steep mound of sand and gravel deposited by a melting ice sheet
+tarn|n|A small mountain lake
+cwm|n|A steep-sided hollow at the head of a valley, carved by a glacier
+arete|n|A sharp mountain ridge
+col|n|The lowest point of a ridge between two peaks
+scree|n|A mass of loose stones covering a mountain slope
+karst|n|Limestone landscape marked by sinkholes, caves and underground streams
+cenote|n|A natural sinkhole in limestone exposing groundwater, typical of the Yucatan
+tombolo|n|A bar of sand or shingle joining an island to the mainland
+skerry|n|A small rocky island or reef
+holm|n|A small island in a river or near the mainland
+ait|n|A small island in a river
+billabong|n|A branch of a river forming a backwater or stagnant pool
+wadi|n|A valley or channel that is dry except in the rainy season
+arroyo|n|A steep-sided gully cut by a stream in a dry region
+playa|n|A flat desert basin that fills with water after rain and then dries out
+erg|n|A large area of shifting sand dunes in a desert
+reg|n|A desert plain covered with gravel and small stones
+yardang|n|A sharp ridge of rock carved by wind erosion in a desert
+inselberg|n|An isolated hill rising abruptly from a plain
+tor|n|A rocky peak or hill
+fumarole|n|A vent in a volcanic area from which hot gases and steam escape
+lahar|n|A destructive mudflow on the slopes of a volcano
+tephra|n|Rock fragments and ash thrown out by a volcanic eruption
+seiche|n|A standing wave oscillating in a lake or enclosed bay
+bore|n|A steep-fronted wave caused by the tide rushing up a narrowing estuary
+neap|n|A tide just after the first or third quarter of the moon, with the least difference between high and low water
+loess|n|A fine wind-deposited silt forming a fertile soil
+hardpan|n|A hardened layer in soil that water and roots cannot penetrate
+snowbroth|n|Freshly melted snow
+
+# Sky & Science
+syzygy|n|An alignment of three celestial bodies, such as the sun, earth and moon
+gegenschein|n|A faint patch of light in the night sky directly opposite the sun
+analemma|n|The figure-eight path traced by the sun's position at the same time of day over a year
+parhelion|n|A bright spot in the sky beside the sun, caused by ice crystals; a sun dog
+albedo|n|The proportion of light that a surface reflects
+apsis|n|Either of the two points in an orbit nearest to or furthest from the body being orbited
+ephemeris|n|A table giving the calculated positions of a celestial object at regular intervals
+occultation|n|The hiding of one celestial body by another passing in front of it
+libration|n|An apparent wobble of the moon that lets observers see slightly more than half its surface
+bolide|n|A very bright meteor that explodes in the atmosphere
+tektite|n|A small glassy object formed when a meteorite strikes the earth
+fulgurite|n|A glassy tube formed when lightning strikes sand
+triboluminescence|n|Light given off when certain materials are rubbed, crushed or broken
+sonoluminescence|n|Light emitted by tiny bubbles in a liquid excited by sound
+thixotropy|n|The property of becoming less viscous when shaken or stirred
+hysteresis|n|The lagging of an effect behind its cause, as in magnetization
+syneresis|n|The separation of liquid from a gel, as when whey collects on yogurt
+deliquescence|n|The process of absorbing moisture from the air and dissolving in it
+efflorescence|n|A powdery crust of salt left on a surface as water evaporates
+regelation|n|The refreezing of ice that has melted under pressure once the pressure is removed
+meniscus|n|The curved upper surface of a liquid in a tube
+eutectic|adj|(Of a mixture) having proportions that give the lowest possible melting point
+anneal|v|To heat metal or glass and cool it slowly to remove stresses and toughen it
+sinter|v|To fuse powder into a solid mass by heating without melting
+calcine|v|To heat a substance to a high temperature to drive off moisture or oxidize it
+levigate|v|To grind to a fine smooth powder or paste
+gangue|n|The worthless rock in which valuable ore is found
+catenary|n|The curve formed by a chain hanging freely from two points
+lemniscate|n|A figure-eight shaped curve
+frustum|n|The part of a cone or pyramid left after its top is cut off parallel to the base
+lune|n|A crescent shape bounded by two arcs
+gnomon|n|The part of a sundial that casts the shadow
+vinculum|n|A horizontal line drawn over a group of terms in a mathematical expression
+abscissa|n|The horizontal coordinate of a point on a graph
+gastrolith|n|A stone swallowed by an animal to help grind food in its stomach
+coprolite|n|A piece of fossilized dung
+bezoar|n|A hard mass that forms in the stomach of some animals, once believed to be an antidote to poison
+ambergris|n|A waxy substance from the intestines of sperm whales, used in perfume making
+otolith|n|A small calcium particle in the inner ear that helps sense balance
+crepuscular|adj|Active at twilight
+estivation|n|A period of dormancy that some animals enter during hot or dry weather
+brumation|n|A state of sluggishness that reptiles enter during cold weather
+diapause|n|A period of suspended development in an insect
+ecdysis|n|The shedding of an outer skin or shell
+instar|n|A stage in the life of an insect between two moults
+imago|n|The final, fully developed adult stage of an insect
+zugunruhe|n|Restless behaviour in caged migratory birds at the time they would normally migrate
+stot|v|(Of a gazelle or similar animal) to spring into the air with all four legs stiff
+stridulation|n|The shrill sound made by insects rubbing their legs or wings together
+
+# Body & Medicine
+philtrum|n|The vertical groove between the nose and the upper lip
+glabella|n|The smooth part of the forehead between the eyebrows
+canthus|n|The corner of the eye where the upper and lower lids meet
+lunula|n|The pale crescent at the base of a fingernail
+tragus|n|The small flap of cartilage in front of the opening of the ear
+hallux|n|The big toe
+pollex|n|The thumb
+popliteal|adj|Relating to the hollow at the back of the knee
+axilla|n|The armpit
+nares|n|The nostrils
+frenulum|n|A small fold of tissue that restricts movement, such as the one under the tongue
+rheum|n|A watery discharge from the eyes or nose
+borborygmus|n|A rumbling noise made by gas moving in the intestines
+eructation|n|A belch
+sternutation|n|The act of sneezing
+singultus|n|Hiccups
+horripilation|n|The bristling of body hair from cold or fear; goose bumps
+pandiculation|n|Stretching and yawning, as on waking
+formication|n|A sensation like insects crawling over the skin
+paresthesia|n|A tingling or pricking sensation; pins and needles
+bruxism|n|Involuntary grinding of the teeth, typically during sleep
+epistaxis|n|A nosebleed
+syncope|n|Fainting caused by a fall in blood pressure
+sphygmomanometer|n|An instrument for measuring blood pressure
+chilblain|n|An itchy swelling on the hands or feet caused by exposure to cold
+whitlow|n|An abscess in the soft tissue near a fingernail or toenail
+wen|n|A harmless cyst on the skin, especially on the scalp
+quinsy|n|An abscess in the region of the tonsils
+ague|n|A fever marked by fits of shivering, especially malaria
+dropsy|n|An old term for swelling caused by a build-up of fluid
+scrofula|n|A form of tuberculosis affecting the lymph glands of the neck, once called the king's evil
+catarrh|n|Excessive mucus in the nose or throat
+grippe|n|An old name for influenza
+lumbago|n|Pain in the muscles and joints of the lower back
+bolus|n|A small rounded mass of chewed food at the moment of swallowing; a single large dose of a drug
+clyster|n|An old term for an enema
+vermifuge|n|A medicine that expels intestinal worms
+febrifuge|n|A medicine used to reduce fever
+styptic|adj|Able to stop bleeding when applied to a wound
+nostrum|n|A medicine of doubtful effectiveness prepared by an unqualified person
+trepan|v|To bore a hole in the skull
+nictitate|v|To blink
+oscitancy|n|Yawning; drowsiness
+crapulous|adj|Suffering from the effects of excessive eating or drinking
+
+# Law & Government
+escheat|n|The reversion of property to the state or a lord when its owner dies without heirs
+usufruct|n|The right to use and profit from another's property without damaging or diminishing it
+replevin|n|A legal action to recover goods that have been wrongfully taken
+estoppel|n|A rule preventing a person from asserting something contrary to what they previously said or did
+laches|n|Unreasonable delay in pursuing a legal claim, which may cause it to be dismissed
+champerty|n|An illegal agreement to fund someone else's lawsuit in return for a share of the proceeds
+barratry|n|The offence of persistently stirring up lawsuits; also fraud by a ship's master against the owners
+mopery|n|A vague or trivial offence, such as loitering
+deodand|n|An object forfeited to the Crown because it had caused a person's death
+weregild|n|In early Germanic law, the sum payable to the family of a slain person
+frankpledge|n|A medieval English system in which members of a group were jointly responsible for each other's conduct
+gavelkind|n|A system of inheritance in which land was divided equally among sons
+ultimogeniture|n|Inheritance by the youngest child
+mortmain|n|The perpetual ownership of land by a corporation or church
+seisin|n|Possession of land by freehold
+messuage|n|A dwelling house together with its outbuildings and land
+curtilage|n|The area of land attached to a house and forming one enclosure with it
+estovers|n|The right of a tenant to take wood from the land for fuel and repairs
+pannage|n|The right to pasture pigs in a forest
+turbary|n|The right to cut turf or peat on another's land
+scutage|n|Money paid by a feudal vassal to his lord in place of military service
+tallage|n|A tax levied by Norman and early Plantagenet kings on their towns and lands
+cess|n|A tax or levy
+octroi|n|A duty levied on goods entering a town
+manumission|n|The release of a person from slavery
+attainder|n|The loss of property and civil rights following a sentence of death or outlawry
+venire|n|The panel of people summoned for jury service
+tipstaff|n|An officer of a court who carries out its orders
+beadle|n|A minor parish officer who kept order in church
+reeve|n|The chief magistrate of a town or district in Anglo-Saxon England
+bailiwick|n|The district or jurisdiction of a bailiff; a person's area of authority
+wapentake|n|A subdivision of certain northern and midland English shires
+catchpole|n|A sheriff's officer who arrested debtors
+satrap|n|A provincial governor in the ancient Persian empire
+suzerain|n|A state or ruler having some control over another that is internally self-governing
+plenipotentiary|n|A diplomat with full power to act on behalf of their government
+interregnum|n|A period when normal government is suspended, especially between reigns
+prorogue|v|To end a session of parliament without dissolving it
+cloture|n|A procedure for ending a debate and taking a vote
+psephology|n|The statistical study of elections and voting
+ochlocracy|n|Government by the mob
+kakistocracy|n|Government by the least suitable or competent people
+gerontocracy|n|Government by old people
+stratocracy|n|Government by the military
+timocracy|n|A form of government in which owning property is required to hold office
+pettifogger|n|A lawyer who deals in petty cases or uses dubious methods
+
+# Music & Sound
+hemiola|n|A rhythm in which two bars of triple time are played as if they were three bars of duple time
+melisma|n|A group of notes sung to a single syllable
+ostinato|n|A short musical phrase repeated persistently
+tessitura|n|The range within which most notes of a vocal part fall
+portamento|n|A smooth slide from one note to another
+appoggiatura|n|A grace note that delays the main note and takes part of its time
+acciaccatura|n|A very short grace note played just before the main note
+mordent|n|An ornament in which a note is rapidly alternated with the note below or above it
+fermata|n|A pause of unspecified length on a note or rest
+hocket|n|A medieval technique in which a melody is split between voices so that one sounds while another rests
+quodlibet|n|A light piece combining several well-known tunes
+anacrusis|n|One or more unstressed notes before the first bar line of a piece
+tacet|adv|A direction that a voice or instrument is to be silent
+sforzando|adv|With sudden emphasis
+scordatura|n|The tuning of a stringed instrument differently from normal to produce particular effects
+serinette|n|A small barrel organ once used to teach caged birds to sing
+sackbut|n|An early form of trombone
+shawm|n|A medieval and Renaissance woodwind instrument, forerunner of the oboe
+crumhorn|n|A Renaissance wind instrument with a double reed and a curved end
+serpent|n|A bass wind instrument of wood and leather with several bends
+ophicleide|n|A keyed brass instrument of the 19th century, replaced by the tuba
+psaltery|n|An ancient and medieval stringed instrument played by plucking
+rebec|n|A medieval bowed instrument with a pear-shaped body, typically with three strings
+theorbo|n|A large bass lute with an extended neck and extra bass strings
+cittern|n|A wire-strung instrument like a flat-backed lute, popular in the 16th and 17th centuries
+sistrum|n|A rattle of metal rods in a frame, used in ancient Egypt
+bodhran|n|A shallow one-sided Irish drum
+celesta|n|A small keyboard instrument whose hammers strike steel plates
+luthier|n|A maker of stringed instruments such as violins and guitars
+campanology|n|The art of bell-ringing
+carillon|n|A set of bells played from a keyboard
+tintinnabulation|n|The ringing or tinkling of bells
+susurrus|n|A whispering or rustling sound
+ululation|n|A howl or wail
+threnody|n|A lament for the dead
+aubade|n|A poem or piece of music appropriate to the dawn
+barcarole|n|A song in the style of those sung by Venetian gondoliers
+berceuse|n|A lullaby
+passacaglia|n|A composition, originally a dance, of variations over a repeated bass line
+crepitate|v|To make a crackling sound
+cachinnate|v|To laugh loudly
+
+# Words & Writing
+tittle|n|A small mark in writing, such as the dot over an i
+pilcrow|n|The paragraph mark
+octothorpe|n|The hash or pound symbol
+interrobang|n|A punctuation mark combining a question mark and an exclamation mark
+obelus|n|The division sign; also a mark used in old manuscripts to flag a doubtful passage
+dingbat|n|A typographical ornament or symbol
+ligature|n|Two or more letters joined into a single character
+colophon|n|A publisher's emblem or a statement at the end of a book giving details of its printing
+incunabulum|n|A book printed before 1501
+palimpsest|n|A manuscript on which the original writing has been scraped off and written over
+recto|n|The right-hand page of an open book
+verso|n|The left-hand page of an open book
+quire|n|Four sheets of paper folded to form eight leaves; also 25 sheets of paper
+deckle|n|The rough uncut edge of handmade paper
+foxing|n|Brownish spotting on the paper of old books
+rubric|n|A heading in a manuscript written in red
+boustrophedon|n|Writing in which alternate lines run in opposite directions
+lipogram|n|A piece of writing that deliberately avoids a particular letter
+pangram|n|A sentence containing every letter of the alphabet
+mondegreen|n|A misheard word or phrase, especially in a song lyric
+eggcorn|n|A word or phrase mistakenly substituted for a similar-sounding one
+tmesis|n|The insertion of a word into the middle of another
+zeugma|n|A figure of speech in which one word applies to two others in different senses
+litotes|n|Understatement in which something is affirmed by denying its opposite, as in 'not bad'
+anaphora|n|The repetition of a word or phrase at the start of successive clauses
+chiasmus|n|A figure of speech in which the second half reverses the order of the first
+hendiadys|n|The expression of a single idea by two words joined with 'and', as in 'nice and warm'
+synecdoche|n|A figure of speech in which a part stands for the whole
+aposiopesis|n|The device of suddenly breaking off in mid-sentence
+paraprosdokian|n|A sentence whose ending is surprising and forces a reinterpretation of its beginning
+kenning|n|A compound poetic phrase used in place of a noun, such as 'whale-road' for the sea
+shibboleth|n|A word or custom whose use distinguishes one group of people from another
+solecism|n|A grammatical mistake
+catachresis|n|The use of a word in a way that is not correct
+pleonasm|n|The use of more words than are needed to convey a meaning
+periphrasis|n|Roundabout wording
+sesquipedalian|adj|(Of a word) having many syllables; long-winded
+hypocorism|n|A pet name
+toponym|n|A place name
+demonym|n|A name for the people who live in a particular place
+aptronym|n|A name that suits its owner's occupation or character
+mumpsimus|n|A person who obstinately clings to an error or outdated habit after being corrected
+amanuensis|n|A person employed to write from dictation or copy manuscripts
+scrivener|n|A clerk or scribe
+clerihew|n|A comic four-line biographical verse
+jargogle|v|To confuse or jumble
+
+# Behavior & Character
+pusillanimous|adj|Timid; lacking courage
+captious|adj|Tending to find fault and raise petty objections
+contumacious|adj|Stubbornly disobedient to authority
+refractory|adj|Stubborn and hard to manage
+lachrymose|adj|Tearful or given to weeping
+saturnine|adj|Gloomy and slow in temperament
+atrabilious|adj|Melancholy or ill-tempered
+choleric|adj|Bad-tempered or irritable
+phlegmatic|adj|Calm and unemotional
+splenetic|adj|Bad-tempered and spiteful
+bumptious|adj|Irritatingly self-assertive
+unctuous|adj|Excessively flattering or ingratiating; oily
+lickspittle|n|A person who fawns on those in power
+quidnunc|n|An inquisitive, gossipy person
+poltroon|n|An utter coward
+popinjay|n|A vain, conceited person, especially one who dresses showily
+coxcomb|n|A vain and conceited man; a dandy
+milquetoast|n|A timid, submissive person
+mountebank|n|A person who deceives others, especially to get their money; a charlatan
+blatherskite|n|A person who talks at great length without making much sense
+slugabed|n|A lazy person who stays in bed late
+snollygoster|n|A shrewd, unprincipled person, especially a politician
+scapegrace|n|A mischievous or wayward person; a rascal
+rakehell|n|A fashionable or wealthy man of immoral habits
+termagant|n|A harsh-tempered or overbearing woman
+flibbertigibbet|n|A frivolous, flighty or excessively talkative person
+hobbledehoy|n|A clumsy or awkward youth
+velleity|n|A wish or inclination too weak to lead to action
+accidie|n|Spiritual or mental sloth; apathy
+weltschmerz|n|A feeling of melancholy and world-weariness
+sangfroid|n|Composure or coolness under pressure
+insouciance|n|Casual lack of concern
+sprezzatura|n|Studied carelessness, especially in art or manner
+pertinacity|n|Stubborn persistence
+probity|n|Complete honesty and decency
+tergiversation|n|Evasion of straightforward action or clear statement; the desertion of a cause
+sciolist|n|A person who pretends to be knowledgeable
+ultracrepidarian|adj|Giving opinions on matters beyond one's knowledge
+misoneism|n|Hatred or dislike of change or innovation
+logorrhea|n|A tendency to extreme talkativeness
+pauciloquent|adj|Using few words in speech
+dilatory|adj|Slow to act; intended to cause delay
+faineant|n|An idle or ineffective person
+otiose|adj|Serving no practical purpose
+jejune|adj|Naive and simplistic; dry and uninteresting
+bloviate|v|To talk at length in a pompous, empty way
+absquatulate|v|To leave abruptly
+groak|v|To stare silently at someone who is eating, hoping to be offered food
+gongoozler|n|A person who idly watches activity on a canal
+nithing|n|A contemptible or despicable person
+
+# Measures & Money
+firkin|n|A small cask holding about nine imperial gallons
+kilderkin|n|A cask holding 18 imperial gallons
+hogshead|n|A large cask, holding about 63 US gallons of wine
+puncheon|n|A large cask holding from 72 to 120 gallons
+tun|n|A large beer or wine cask; a measure of 252 wine gallons
+butt|n|A cask holding about 126 US gallons, or two hogsheads
+gill|n|A quarter of a pint
+dram|n|An eighth of a fluid ounce; a small drink of spirits
+minim|n|One sixtieth of a fluid dram, about one drop
+scruple|n|An apothecaries' weight of 20 grains
+pennyweight|n|A unit of weight equal to 24 grains, one twentieth of a troy ounce
+clove|n|An old unit of weight for wool and cheese, of seven or eight pounds
+peck|n|A dry measure of two gallons, a quarter of a bushel
+cord|n|A measure of cut wood, 128 cubic feet
+ell|n|A former measure of length for cloth, about 45 inches in England
+perch|n|A measure of length equal to five and a half yards
+chain|n|A surveyor's measure of 66 feet
+cable|n|A nautical unit of length, one tenth of a nautical mile
+barleycorn|n|An old unit of length equal to a third of an inch
+hide|n|A medieval measure of land, enough to support one household, typically about 120 acres
+virgate|n|A medieval English measure of land, typically about 30 acres
+oxgang|n|An old measure of land, as much as one ox could plough in a season, about 15 acres
+rood|n|A measure of land equal to a quarter of an acre
+morgen|n|A measure of land in the Netherlands and South Africa, about two acres
+ream|n|500 sheets of paper
+groat|n|An old English silver coin worth four pence
+florin|n|A former British coin worth two shillings
+guinea|n|A former British gold coin worth 21 shillings
+ducat|n|A gold coin formerly used in most European countries
+thaler|n|A large silver coin of the German states, from which the word 'dollar' derives
+obol|n|A small silver coin of ancient Greece, a sixth of a drachma
+denarius|n|A silver coin of ancient Rome
+talent|n|An ancient unit of weight and money, about 26 kilograms of silver in Athens
+scrip|n|A certificate or token issued in place of money
+specie|n|Money in the form of coins rather than notes
+seigniorage|n|Profit made by a government from issuing currency
+agio|n|The percentage charged for exchanging one currency for another
+tontine|n|An annuity scheme in which the shares of subscribers who die pass to the survivors
+cambist|n|An expert in foreign exchange
+sennight|n|A week
+hebdomadal|adj|Weekly
+
+# Religion, Myth & Ritual
+aspergillum|n|A brush or perforated ball for sprinkling holy water
+thurible|n|A censer swung on chains
+chasuble|n|The sleeveless outer vestment worn by a priest celebrating Mass
+monstrance|n|A vessel in which the consecrated Host is displayed for veneration
+pyx|n|The container in which the consecrated bread of the Eucharist is kept
+ciborium|n|A lidded cup for holding the Eucharistic wafers
+chrism|n|Consecrated oil used for anointing
+crosier|n|The hooked staff carried by a bishop
+cope|n|A long semicircular cloak worn by clergy in processions
+alb|n|A long white vestment reaching to the feet
+simony|n|The buying or selling of church offices or pardons
+glebe|n|Land belonging to a parish church and providing income for its clergyman
+advowson|n|The right to appoint a member of the clergy to a parish
+sexton|n|A person who looks after a church and churchyard, often acting as bell-ringer and gravedigger
+anchorite|n|A religious recluse
+cenobite|n|A member of a monastic community
+stylite|n|An early Christian ascetic who lived on top of a pillar
+oblate|n|A person dedicated to a religious life who has not taken full monastic vows
+postulant|n|A candidate seeking admission to a religious order
+compline|n|The last service of the day in the Christian daily office
+antiphon|n|A short chant sung before or after a psalm
+theodicy|n|An attempt to explain why a good God permits evil
+apophatic|adj|Describing God only by saying what God is not
+eschatology|n|The part of theology concerned with death, judgement and the end of the world
+soteriology|n|The doctrine of salvation
+hierophant|n|A person who interprets sacred mysteries
+psychopomp|n|A guide of souls to the place of the dead
+haruspex|n|A priest in ancient Rome who read omens in the entrails of sacrificed animals
+lustration|n|A ceremony of ritual purification
+hecatomb|n|A great public sacrifice in ancient Greece, originally of a hundred oxen
+apotropaic|adj|Supposedly having the power to avert evil or bad luck
+numinous|adj|Having a strong spiritual quality; suggesting the presence of a divinity
+chthonic|adj|Relating to or inhabiting the underworld
+tutelary|adj|Serving as a protector or guardian
+lares|n|Household gods of the ancient Romans
+revenant|n|A person who has returned, supposedly from the dead
+fetch|n|The apparition or double of a living person, said to warn of their death
+barghest|n|A goblin of northern English folklore in the form of a large dog, said to foretell death
+kelpie|n|A water spirit of Scottish folklore, typically taking the form of a horse
+selkie|n|A mythical creature that is a seal in the water and human on land
+wyvern|n|A winged two-legged dragon with a barbed tail
+cockatrice|n|A legendary two-legged dragon with a cock's head
+ouroboros|n|An emblem of a snake swallowing its own tail
+dybbuk|n|In Jewish folklore, a wandering soul that enters and controls a living person
+widdershins|adv|In a direction contrary to the sun's course; anticlockwise
+deasil|adv|Clockwise; in the direction of the sun's course
+
+# Archaic & Curious
+fossick|v|To rummage or search around
+peristeronic|adj|Relating to pigeons
+pavonine|adj|Of or like a peacock
+anserine|adj|Of or like a goose
+hircine|adj|Of or like a goat, especially in smell
+murine|adj|Of or relating to mice
+lutrine|adj|Of or like an otter
+corvine|adj|Of or like a crow
+nugatory|adj|Of no value or importance
+niveous|adj|Snowy or resembling snow
+caliginous|adj|Misty, dim or dark
+fuliginous|adj|Sooty; dusky
+tenebrous|adj|Dark and shadowy
+nidificate|v|To build a nest
+jentacular|adj|Relating to breakfast
+prandial|adj|Relating to a meal, especially dinner
+matutinal|adj|Of or occurring in the morning
+vespertine|adj|Of or occurring in the evening
+quotidian|adj|Daily; ordinary
+yestreen|adv|Yesterday evening
+overmorrow|n|The day after tomorrow
+ereyesterday|n|The day before yesterday
+catawampus|adj|Askew or diagonal
+fardel|n|A bundle or burden
+gewgaw|n|A showy thing of little value
+gimcrack|n|A cheap and showy ornament
+trumpery|n|Attractive articles of little value or use
+bibelot|n|A small decorative ornament or trinket
+gammer|n|An old woman
+beldam|n|An old woman, especially a malicious one
+wittol|n|A man who knows of and tolerates his wife's infidelity
+leman|n|A lover or sweetheart
+quean|n|An impudent or badly behaved girl or woman
+chapman|n|A pedlar
+higgler|n|A travelling dealer who bargains over small goods
+gongfarmer|n|A person who emptied privies and cesspits in medieval England
+tosher|n|A person who scavenged in sewers
+mudlark|n|A person who scavenges in river mud for objects of value
+resurrectionist|n|A person who dug up corpses to sell for dissection
