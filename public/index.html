@@ -8,13 +8,13 @@
 <style>
   :root {
     --paper: #f6f1e7; --card: #fffdf8; --ink: #1d1a16; --soft: #6b6257;
-    --line: #ddd3c2; --accent: #8a2b1d; --ok: #2f6b3f;
+    --line: #ddd3c2; --accent: #8a2b1d; --ok: #2f6b3f; --nameL: 36%;
     --serif: "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
     --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   }
   @media (prefers-color-scheme: dark) {
     :root { --paper: #17140f; --card: #211d17; --ink: #f1eadc; --soft: #a99e8d;
-            --line: #3a3329; --accent: #e08a76; --ok: #7cc490; }
+            --line: #3a3329; --accent: #e08a76; --ok: #7cc490; --nameL: 70%; }
   }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans);
@@ -77,8 +77,8 @@
   .def { font-family: var(--serif); font-size: 20px; line-height: 1.4; margin: 0 0 16px; overflow-wrap: anywhere; white-space: pre-wrap; }
   .wcard .def { flex: 1; }
   .wcard .def.reading { font-size: 24px; min-height: 0; }
-  .wcard .who { margin: 0 0 12px; }
-  .wcard.real .who { color: var(--ok); font-weight: 700; }
+  .ptag { font-size: 24px; font-weight: 800; line-height: 1.15; text-align: right; margin: 0 0 12px; overflow-wrap: anywhere; }
+  .gcard .ptag { font-size: 20px; margin: 0; }
   button.big { padding: 16px; font-size: 19px; }
   .linkbtn + .linkbtn { margin-left: 10px; }
   .letters { display: flex; flex-wrap: wrap; gap: 2px; margin: 12px 0 4px; }
@@ -481,14 +481,21 @@
       const guessers = (cid) => s.players.filter((p) => v[p.id] === cid);
       const guessed = Object.keys(v).length;
 
+      const hues = [355, 212, 28, 280, 165, 322, 48, 245, 95, 190];
+      const nameTag = (c) => {
+        const i = s.players.findIndex((p) => p.id === c.id);
+        return h("p", { class: "ptag", style: c.real || i < 0 ? null : `color:hsl(${hues[i % hues.length]} 70% var(--nameL))` },
+          c.real ? "Real definition" : c.author);
+      };
+
       if (view === "results") {
         const ranked = list.map((c, i) => ({ c, i, n: guessers(c.id).length })).sort((a, b) => a.n - b.n || a.i - b.i);
         return show(
           h("div", { class: "card" }, head,
             ranked.map(({ c, n }) => h("div", { class: "gcard" + (c.real ? " real" : "") },
-              h("p", { class: "tally" }, `${n} guess${n === 1 ? "" : "es"}`),
+              h("div", { class: "row", style: "justify-content:space-between;align-items:baseline" },
+                h("p", { class: "tally" }, `${n} guess${n === 1 ? "" : "es"}`), nameTag(c)),
               h("p", { class: "txt" }, c.text),
-              h("p", { class: "who" }, c.real ? "Real definition" : c.author),
               n ? h("div", { class: "chips" }, guessers(c.id).map((p) => h("span", { class: "chip on" }, p.name))) : null)),
             h("div", { class: "actions" },
               h("button", { onclick: () => { newRound = true; render(); } }, "Next word"),
@@ -503,8 +510,8 @@
         const here = guessers(c.id);
         const free = s.players.filter((p) => !v[p.id] && p.id !== c.id);
         return h("div", { class: "wcard" + (c.real ? " real" : "") },
+          nameTag(c),
           h("p", { class: "def reading" }, c.text),
-          h("p", { class: "who" }, c.real ? "Real definition" : c.author),
           recording
             ? h("div", { class: "chips" },
                 here.map((p) => h("button", { class: "chip on", "aria-label": `Remove ${p.name}'s guess`, onclick: () => setVote(p.id, null, msg) }, `${p.name} ✕`)),
